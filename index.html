@@ -40,10 +40,6 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       background-color: var(--bg-obsidian);
       color: var(--diamond-silver);
@@ -538,6 +534,73 @@
 
     .essential-motion-card:hover img {
       transform: scale(1.06);
+    }
+
+    /* ==========================================================================
+       PRODUCT BUNDLES SECTION (Below Our Most Loved Essentials)
+       ========================================================================== */
+    .bundles-section {
+      background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-obsidian) 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 64px 0;
+    }
+
+    .bundles-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .bundles-image-frame {
+      position: relative;
+      display: inline-block;
+      width: fit-content;
+      max-width: 100%;
+      justify-self: center;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2.5px solid var(--magenta-primary);
+      box-shadow: 0 20px 50px rgba(255, 0, 140, 0.22);
+      background: #070709;
+      line-height: 0;
+    }
+
+    .bundles-img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 520px;
+      display: block;
+    }
+
+    .bundles-badge-tag {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(7, 7, 9, 0.9);
+      border: 1px solid var(--magenta-primary);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+
+    .bundles-copy h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.5vw, 2.55rem);
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .bundles-lead {
+      color: var(--diamond-silver);
+      font-size: 1rem;
+      margin-bottom: 24px;
+      max-width: 560px;
     }
 
     /* ==========================================================================
@@ -1490,6 +1553,7 @@
       .product-grid {
         grid-template-columns: repeat(3, 1fr);
       }
+      .bundles-grid,
       .results-grid {
         grid-template-columns: 1fr;
       }
@@ -1516,6 +1580,21 @@
       }
       .hero-section {
         min-height: 64vh;
+      }
+      .hero-bg-img {
+        opacity: 0.72;
+      }
+      .hero-gradient-overlay {
+        background: linear-gradient(180deg, rgba(7, 7, 9, 0.35) 0%, rgba(7, 7, 9, 0.45) 60%, rgba(7, 7, 9, 0.25) 100%);
+      }
+      .hero-content {
+        opacity: 0.78;
+      }
+      .hero-actions .btn-magenta {
+        background: rgba(255, 0, 140, 0.28);
+        border: 1px solid rgba(255, 102, 186, 0.75);
+        box-shadow: none;
+        backdrop-filter: blur(4px);
       }
       /* Strict 2-Column Editorial Product Grid on Mobile */
       .product-grid {
@@ -1618,6 +1697,7 @@
       <nav class="drawer-nav">
         <a href="#hero" class="drawer-link">Home</a>
         <a href="#essentials" class="drawer-link">Most Loved Essentials</a>
+        <a href="#bundles" class="drawer-link">Product Bundles</a>
         <a href="#collection" class="drawer-link">Shop Bestsellers</a>
         <a href="#results" class="drawer-link">Real Results</a>
         <a href="#locations" class="drawer-link">Store Locations & Shipping</a>
@@ -1737,6 +1817,25 @@
 
     <div class="essentials-slider-viewport">
       <div id="essentialsMovingTrack" class="essentials-moving-track"></div>
+    </div>
+  </section>
+
+  <!-- Product Bundles Section -->
+  <section id="bundles" class="bundles-section">
+    <div class="container bundles-grid">
+      <div class="bundles-image-frame">
+        <img src="img3.jpg" alt="Godesstone Skincare Product Bundles" class="bundles-img" onerror="this.src='logo.png'" />
+        <div class="bundles-badge-tag">CURATED BUNDLES</div>
+      </div>
+
+      <div class="bundles-copy">
+        <span class="section-tag">COMPLETE ROUTINE SETS</span>
+        <h2>Product Bundles</h2>
+        <p class="bundles-lead">
+          Pair our signature brightening essentials together for a seamless daily face and body glow across Jamaica and worldwide.
+        </p>
+        <a href="#collection" class="btn-magenta">Explore Products</a>
+      </div>
     </div>
   </section>
 
@@ -1948,6 +2047,7 @@
         <h4>Customer Care</h4>
         <ul>
           <li><a href="#essentials">Our Most Loved Essentials</a></li>
+          <li><a href="#bundles">Product Bundles</a></li>
           <li><a href="#collection">Shop All Bestsellers</a></li>
           <li><a href="#results">Before & After Results</a></li>
           <li><a href="#locations">Kingston & Portmore Locations</a></li>
