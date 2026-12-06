@@ -1,0 +1,2839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Godesstone Skincare | Glow Like A Goddess</title>
+  <meta name="description" content="Luxury Skin Brightening & Body Care. Located in Kingston, Portmore & Florida. Jamaica & Worldwide Shipping." />
+  
+  <!-- Luxury Editorial & Modern Sans Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome for Crisp Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* ==========================================================================
+       GODESSTONE SKINCARE — OBSIDIAN, ROYAL MAGENTA & DIAMOND PALETTE
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #070709;
+      --bg-surface: #101015;
+      --bg-card: #15151d;
+      --magenta-primary: #ff008c;
+      --magenta-hover: #d90077;
+      --magenta-glow: rgba(255, 0, 140, 0.35);
+      --diamond-silver: #e8ecf5;
+      --diamond-muted: #a3a9b8;
+      --border-subtle: rgba(232, 236, 245, 0.12);
+      --whatsapp-green: #25d366;
+      --font-display: 'Cinzel', serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--diamond-silver);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       MOVING MARQUEE ANNOUNCEMENT BAR
+       ========================================================================== */
+    .announcement-bar {
+      background: linear-gradient(90deg, #9c0056, var(--magenta-primary), #9c0056);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 8px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    .announcement-bar:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-track span {
+      padding-right: 64px;
+    }
+
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ==========================================================================
+       HEADER (Centered Logo + Business Name, Left Menu + Search, Right Account/Cart)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(7, 7, 9, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-container {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-self: start;
+    }
+
+    .header-center {
+      justify-self: center;
+      text-align: center;
+    }
+
+    .brand-logo-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      gap: 4px;
+    }
+
+    .header-logo {
+      height: 54px;
+      width: auto;
+      max-width: 150px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 12px rgba(255, 0, 140, 0.3));
+      transition: var(--transition);
+    }
+
+    .brand-logo-link:hover .header-logo {
+      transform: scale(1.03);
+    }
+
+    .brand-name-sub {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ffffff 0%, #e8ecf5 55%, #ff66ba 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-self: end;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--diamond-silver);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      color: var(--magenta-primary);
+      border-color: var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .desktop-only-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .desktop-search-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 6px 14px;
+      gap: 8px;
+    }
+
+    .desktop-search-box:focus-within {
+      border-color: var(--magenta-primary);
+      box-shadow: 0 0 12px rgba(255, 0, 140, 0.2);
+    }
+
+    .desktop-search-box i {
+      color: var(--magenta-primary);
+      font-size: 0.85rem;
+    }
+
+    .desktop-search-box input {
+      background: transparent;
+      border: none;
+      color: var(--diamond-silver);
+      font-size: 0.85rem;
+      width: 185px;
+      outline: none;
+    }
+
+    .cart-btn {
+      position: relative;
+    }
+
+    .cart-badge {
+      background: var(--magenta-primary);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      min-width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      transition: transform 0.25s ease;
+    }
+
+    .cart-badge.pulse {
+      transform: scale(1.35);
+    }
+
+    /* Subtle Non-Intrusive Toast Notification when Adding to Bag */
+    .cart-toast {
+      position: fixed;
+      top: 84px;
+      right: 20px;
+      z-index: 950;
+      background: rgba(16, 16, 21, 0.96);
+      border: 1px solid var(--magenta-primary);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 30px rgba(255, 0, 140, 0.3);
+      opacity: 0;
+      transform: translateY(-12px);
+      pointer-events: none;
+      transition: all 0.28s ease;
+    }
+
+    .cart-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cart-toast i {
+      color: var(--magenta-primary);
+    }
+
+    .mobile-only {
+      display: none;
+    }
+
+    .mobile-search-dropdown {
+      display: none;
+      padding: 10px 18px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      gap: 10px;
+    }
+
+    .mobile-search-dropdown.open {
+      display: flex;
+    }
+
+    .mobile-search-dropdown input {
+      flex: 1;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .mobile-search-dropdown button {
+      background: transparent;
+      border: none;
+      color: var(--diamond-silver);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      min-height: 76vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at 75% 30%, rgba(255, 0, 140, 0.24), transparent 55%),
+                  linear-gradient(135deg, #070709 0%, #150e1a 100%);
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .hero-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.5;
+    }
+
+    .hero-gradient-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(7, 7, 9, 0.95) 0%, rgba(7, 7, 9, 0.7) 55%, rgba(7, 7, 9, 0.35) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding-top: 60px;
+      padding-bottom: 60px;
+      max-width: 720px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      color: var(--magenta-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 5.5vw, 4.2rem);
+      line-height: 1.1;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .diamond-text {
+      background: linear-gradient(135deg, #ffffff 0%, #c9d2e8 45%, #ff66ba 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      color: var(--diamond-muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .btn-magenta {
+      background: var(--magenta-primary);
+      color: #ffffff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px var(--magenta-glow);
+      transition: var(--transition);
+    }
+
+    .btn-magenta:hover {
+      background: var(--magenta-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-magenta:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-outline-diamond {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--diamond-silver);
+      border: 1px solid rgba(232, 236, 245, 0.35);
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .btn-outline-diamond:hover {
+      border-color: var(--magenta-primary);
+      color: #ffffff;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.82rem;
+      color: var(--diamond-silver);
+    }
+
+    .hero-badges i {
+      color: var(--magenta-primary);
+      margin-right: 5px;
+    }
+
+    /* ==========================================================================
+       OUR MOST LOVED ESSENTIALS (Image-Only Running Marquee Above Bestsellers)
+       ========================================================================== */
+    .essentials-marquee-section {
+      background: linear-gradient(180deg, var(--bg-obsidian) 0%, #120b16 50%, var(--bg-obsidian) 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 54px 0;
+      overflow: hidden;
+    }
+
+    .essentials-header {
+      text-align: center;
+      margin-bottom: 28px;
+      padding: 0 18px;
+    }
+
+    .essentials-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .essentials-slider-viewport {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .essentials-moving-track {
+      display: flex;
+      width: max-content;
+      gap: 20px;
+      padding: 6px 0;
+      animation: essentialsGlide 30s linear infinite;
+    }
+
+    .essentials-slider-viewport:hover .essentials-moving-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes essentialsGlide {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .essential-motion-card {
+      width: 220px;
+      height: 220px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .essential-motion-card:hover {
+      border-color: var(--magenta-primary);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(255, 0, 140, 0.28);
+    }
+
+    .essential-motion-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .essential-motion-card:hover img {
+      transform: scale(1.06);
+    }
+
+    /* ==========================================================================
+       CATALOG / BESTSELLERS SECTION
+       ========================================================================== */
+    .catalog-section {
+      padding: 64px 18px 80px;
+    }
+
+    .bestsellers-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 24px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .bestsellers-header-row h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .view-all-link {
+      background: transparent;
+      border: none;
+      color: var(--diamond-silver);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .view-all-link:hover {
+      color: var(--magenta-primary);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 26px 20px;
+    }
+
+    .editorial-product-card {
+      display: flex;
+      flex-direction: column;
+      background: transparent;
+      transition: var(--transition);
+    }
+
+    .editorial-img-tile {
+      position: relative;
+      aspect-ratio: 1 / 1.08;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #1b1722 0%, #101016 100%);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 12px;
+      transition: var(--transition);
+    }
+
+    .editorial-product-card:hover .editorial-img-tile {
+      border-color: rgba(255, 0, 140, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .editorial-img-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .editorial-product-card:hover .editorial-img-tile img {
+      transform: scale(1.05);
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--magenta-primary);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+
+    /* Heart Button with Live Increasing Like Counter */
+    .wishlist-heart-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(7, 7, 9, 0.72);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 2;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .wishlist-heart-btn:hover,
+    .wishlist-heart-btn.liked {
+      background: var(--magenta-primary);
+      border-color: var(--magenta-primary);
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    .tile-quick-add {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      background: rgba(7, 7, 9, 0.88);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      border: 1px solid var(--magenta-primary);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: var(--transition);
+    }
+
+    .tile-quick-add:hover {
+      background: var(--magenta-primary);
+    }
+
+    .editorial-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 0 2px;
+    }
+
+    .editorial-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 3px;
+      line-height: 1.3;
+    }
+
+    .editorial-price-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .price-current {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--diamond-silver);
+    }
+
+    .price-original {
+      font-size: 0.82rem;
+      color: var(--diamond-muted);
+      text-decoration: line-through;
+    }
+
+    .editorial-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: var(--diamond-muted);
+      margin-bottom: 5px;
+    }
+
+    .editorial-rating .stars {
+      color: var(--magenta-primary);
+      letter-spacing: 1px;
+      font-size: 0.74rem;
+    }
+
+    .editorial-short-desc {
+      font-size: 0.78rem;
+      color: var(--diamond-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       SHOW RESULTS SECTION (Snug Solid Frame Fitting the Image Exactly)
+       ========================================================================== */
+    .results-section {
+      background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-obsidian) 100%);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 76px 0;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .results-image-frame {
+      position: relative;
+      display: inline-block;
+      width: fit-content;
+      max-width: 100%;
+      justify-self: center;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2.5px solid var(--magenta-primary);
+      box-shadow: 0 20px 50px rgba(255, 0, 140, 0.22);
+      background: #070709;
+      line-height: 0;
+    }
+
+    .results-img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 580px;
+      display: block;
+    }
+
+    .results-badge-tag {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(7, 7, 9, 0.9);
+      border: 1px solid var(--magenta-primary);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--magenta-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin-bottom: 10px;
+    }
+
+    .results-copy h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.5vw, 2.6rem);
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .results-lead {
+      color: var(--diamond-silver);
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .results-checklist {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+
+    .results-checklist li {
+      margin-bottom: 10px;
+      color: var(--diamond-muted);
+      font-size: 0.94rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .results-checklist i {
+      color: var(--magenta-primary);
+    }
+
+    /* ==========================================================================
+       LOCATIONS & SHIPPING TILES
+       ========================================================================== */
+    .locations-section {
+      padding: 68px 18px;
+    }
+
+    .locations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .info-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .tile-icon {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: rgba(255, 0, 140, 0.15);
+      color: var(--magenta-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .info-tile h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .info-tile p {
+      color: var(--diamond-muted);
+      font-size: 0.88rem;
+    }
+
+    /* ==========================================================================
+       SIDE DRAWERS (HAMBURGER + ADMIN & SHOPPING BAG)
+       ========================================================================== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 410px;
+      background: var(--bg-surface);
+      z-index: 1001;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1);
+      border-right: 1px solid var(--border-subtle);
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .left-drawer {
+      left: 0;
+      transform: translateX(-100%);
+    }
+
+    .right-drawer {
+      right: 0;
+      transform: translateX(100%);
+    }
+
+    .side-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-obsidian);
+    }
+
+    .drawer-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--diamond-silver);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .drawer-link {
+      color: var(--diamond-silver);
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+
+    .drawer-link:hover {
+      background: rgba(255, 0, 140, 0.14);
+      color: var(--magenta-primary);
+    }
+
+    .drawer-info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.84rem;
+      margin-bottom: 20px;
+    }
+
+    .drawer-info-card h4 {
+      color: var(--magenta-primary);
+      margin-bottom: 6px;
+    }
+
+    .policy-note {
+      margin-top: 8px;
+      color: #ff80bf;
+    }
+
+    /* Admin Panel Inside Drawer */
+    .admin-access-btn {
+      width: 100%;
+      background: linear-gradient(90deg, #24101d, #3a122a);
+      border: 1px solid var(--magenta-primary);
+      color: #ffffff;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .admin-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .admin-hint {
+      font-size: 0.78rem;
+      color: var(--diamond-muted);
+      margin-bottom: 8px;
+    }
+
+    .admin-pass-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .admin-pass-row input,
+    .admin-form input,
+    .admin-form select,
+    .admin-form textarea,
+    .checkout-form-box input,
+    .checkout-form-box select,
+    .checkout-form-box textarea,
+    .modal-form input {
+      width: 100%;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .admin-pass-row input {
+      margin-bottom: 0;
+    }
+
+    .btn-magenta-sm {
+      background: var(--magenta-primary);
+      color: #fff;
+      border: none;
+      padding: 0 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      color: var(--magenta-primary);
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .admin-form label,
+    .checkout-form-box label,
+    .modal-form label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--diamond-silver);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .full-width {
+      width: 100%;
+    }
+
+    .admin-manage-list {
+      margin-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+    }
+
+    .admin-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.8rem;
+    }
+
+    .delete-prod-btn {
+      background: rgba(255, 59, 92, 0.18);
+      color: #ff5c77;
+      border: 1px solid rgba(255, 59, 92, 0.4);
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.74rem;
+    }
+
+    .drawer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 24px;
+      font-size: 1.3rem;
+    }
+
+    .drawer-socials a {
+      color: var(--diamond-silver);
+      transition: var(--transition);
+    }
+
+    .drawer-socials a:hover {
+      color: var(--magenta-primary);
+    }
+
+    /* ==========================================================================
+       CART ITEMS & WIPAY CHECKOUT
+       ========================================================================== */
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .cart-item img {
+      width: 58px;
+      height: 58px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .cart-item-details {
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .cart-item-price {
+      font-size: 0.8rem;
+      color: var(--magenta-primary);
+      font-weight: 600;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-obsidian);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .checkout-form-box {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 16px;
+      margin-top: 14px;
+    }
+
+    .checkout-form-box h4 {
+      font-family: var(--font-display);
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .order-summary-totals {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+      color: var(--diamond-muted);
+    }
+
+    .summary-line.total {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 8px;
+      margin-bottom: 0;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    .no-refund-checkout-note {
+      font-size: 0.75rem;
+      color: #ff99cc;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .btn-wipay {
+      background: linear-gradient(135deg, #0072ff 0%, #00c6ff 100%);
+      color: #ffffff;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-wipay:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--magenta-primary);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 440px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-header,
+    .wipay-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .wipay-brand {
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .auth-tab-btn {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      color: var(--diamond-muted);
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .auth-tab-btn.active {
+      border-color: var(--magenta-primary);
+      background: rgba(255, 0, 140, 0.16);
+      color: #ffffff;
+    }
+
+    .auth-status-msg {
+      font-size: 0.8rem;
+      color: #ff80bf;
+      margin-bottom: 10px;
+      min-height: 18px;
+    }
+
+    /* ==========================================================================
+       FLOATING WHATSAPP ICON (PINK & BLACK THEME) & FOOTER
+       ========================================================================== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 850;
+      background: #070709;
+      color: var(--magenta-primary);
+      border: 2px solid var(--magenta-primary);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+      box-shadow: 0 10px 26px rgba(255, 0, 140, 0.45);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .whatsapp-float:hover {
+      background: var(--magenta-primary);
+      color: #070709;
+      transform: scale(1.08);
+      box-shadow: 0 14px 32px rgba(255, 0, 140, 0.65);
+    }
+
+    .whatsapp-tooltip {
+      position: absolute;
+      right: 68px;
+      background: #070709;
+      color: #ffffff;
+      border: 1px solid var(--magenta-primary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .whatsapp-float:hover .whatsapp-tooltip {
+      opacity: 1;
+    }
+
+    .site-footer {
+      background: #040406;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 52px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 40px;
+    }
+
+    .footer-logo {
+      height: 62px;
+      width: auto;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p,
+    .footer-links li,
+    .footer-connect p {
+      color: var(--diamond-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-links h4,
+    .footer-connect h4 {
+      font-family: var(--font-display);
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 8px;
+    }
+
+    .footer-links a,
+    .footer-connect a {
+      color: var(--diamond-muted);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover,
+    .footer-connect a:hover {
+      color: var(--magenta-primary);
+    }
+
+    .footer-social-icons {
+      display: flex;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .footer-social-icons a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--diamond-silver);
+      font-size: 1.15rem;
+    }
+
+    .footer-social-icons a:hover {
+      background: var(--magenta-primary);
+      color: #ffffff;
+      border-color: var(--magenta-primary);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      padding: 18px;
+      font-size: 0.82rem;
+      color: var(--diamond-muted);
+    }
+
+    .footer-bottom strong {
+      color: var(--magenta-primary);
+    }
+
+    /* ==========================================================================
+       MOBILE RESPONSIVENESS (Strict 2-Column Product Layout on Mobile Devices)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .results-grid {
+        grid-template-columns: 1fr;
+      }
+      .locations-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .desktop-only-label,
+      .desktop-search-box {
+        display: none;
+      }
+      .mobile-only {
+        display: inline-flex;
+      }
+      .header-logo {
+        height: 42px;
+      }
+      .brand-name-sub {
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+      }
+      .hero-section {
+        min-height: 64vh;
+      }
+      /* Strict 2-Column Editorial Product Grid on Mobile */
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px 12px;
+      }
+      .editorial-title {
+        font-size: 0.88rem;
+      }
+      .price-current {
+        font-size: 0.86rem;
+      }
+      .tile-quick-add {
+        padding: 7px 8px;
+        font-size: 0.74rem;
+      }
+      .essential-motion-card {
+        width: 165px;
+        height: 165px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Moving Marquee Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="marquee-track">
+      <span>✨ GLOW LIKE A GODDESS • JAMAICA & WORLDWIDE SHIPPING 🌍 • KINGSTON | PORTMORE | FLORIDA • NO REFUND POLICY</span>
+      <span>✨ GLOW LIKE A GODDESS • JAMAICA & WORLDWIDE SHIPPING 🌍 • KINGSTON | PORTMORE | FLORIDA • NO REFUND POLICY</span>
+      <span>✨ GLOW LIKE A GODDESS • JAMAICA & WORLDWIDE SHIPPING 🌍 • KINGSTON | PORTMORE | FLORIDA • NO REFUND POLICY</span>
+      <span>✨ GLOW LIKE A GODDESS • JAMAICA & WORLDWIDE SHIPPING 🌍 • KINGSTON | PORTMORE | FLORIDA • NO REFUND POLICY</span>
+    </div>
+  </div>
+
+  <!-- Non-Intrusive Toast Notification -->
+  <div id="cartToast" class="cart-toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="cartToastMessage">Added to your Goddess Bag</span>
+  </div>
+
+  <!-- Sticky Luxury Header (Left Hamburger + Search on PC, Centered Logo + Name, Right Login/Bag) -->
+  <header class="site-header">
+    <div class="header-container">
+      <!-- Left: Hamburger Menu Trigger + PC Search Bar -->
+      <div class="header-left">
+        <button id="menuToggle" class="icon-btn" aria-label="Open Navigation & Admin Menu">
+          <i class="fa-solid fa-bars"></i>
+          <span class="desktop-only-label">Menu</span>
+        </button>
+
+        <div class="desktop-search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="desktopSearchInput" placeholder="Search creams, soaps, oils..." aria-label="Search products" />
+        </div>
+
+        <button id="mobileSearchToggle" class="icon-btn mobile-only" aria-label="Search Products">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </div>
+
+      <!-- Center: Brand Logo & Business Name Underneath -->
+      <div class="header-center">
+        <a href="#" class="brand-logo-link">
+          <img src="logo.png" alt="Godesstone Skincare Logo" class="header-logo" onerror="this.src='images/logo.png'" />
+          <span class="brand-name-sub">Godesstone Skincare</span>
+        </a>
+      </div>
+
+      <!-- Right: Customer Login, Shopping Bag -->
+      <div class="header-right">
+        <button id="loginModalBtn" class="icon-btn" aria-label="Customer Account">
+          <i class="fa-regular fa-user"></i>
+          <span id="accountLabel" class="desktop-only-label">Login</span>
+        </button>
+
+        <button id="cartToggleBtn" class="icon-btn cart-btn" aria-label="View Shopping Bag">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span id="cartCountBadge" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Mobile Search Bar -->
+    <div id="mobileSearchBar" class="mobile-search-dropdown">
+      <input type="text" id="mobileSearchInput" placeholder="Search Godesstone Skincare products..." />
+      <button id="closeMobileSearch"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </header>
+
+  <!-- Slide-Out Hamburger Drawer (Navigation + Store Info + Passcode Admin Panel) -->
+  <div id="navDrawerOverlay" class="overlay"></div>
+  <aside id="navDrawer" class="side-drawer left-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-title">GODESSTONE SKINCARE</span>
+      <button id="closeNavDrawer" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="drawer-body">
+      <nav class="drawer-nav">
+        <a href="#hero" class="drawer-link">Home</a>
+        <a href="#essentials" class="drawer-link">Most Loved Essentials</a>
+        <a href="#collection" class="drawer-link">Shop Bestsellers</a>
+        <a href="#results" class="drawer-link">Real Results</a>
+        <a href="#locations" class="drawer-link">Store Locations & Shipping</a>
+      </nav>
+
+      <div class="drawer-info-card">
+        <h4><i class="fa-solid fa-location-dot"></i> Official Locations</h4>
+        <p><strong>Kingston:</strong> The Bargain Mall, Shop #1, Clock Tower Plaza</p>
+        <p><strong>Portmore & Florida:</strong> Authorized Restock Hubs</p>
+        <p class="policy-note"><i class="fa-solid fa-circle-exclamation"></i> Strict Policy: <strong>NO REFUND</strong> on skincare items.</p>
+      </div>
+
+      <!-- Admin Section Inside Hamburger Drawer (Firebase Firestore + Cloudinary) -->
+      <div class="admin-drawer-section">
+        <button id="toggleAdminPanelBtn" class="admin-access-btn">
+          <i class="fa-solid fa-crown"></i> Store Owner Admin Panel
+        </button>
+
+        <!-- Admin Passcode Gate (Verified via Firebase Firestore) -->
+        <div id="adminLoginGate" class="admin-box hidden">
+          <p class="admin-hint">Enter Owner Passcode to Manage Store</p>
+          <div class="admin-pass-row">
+            <input type="password" id="adminPasscodeInput" placeholder="Enter passcode..." />
+            <button id="unlockAdminBtn" class="btn-magenta-sm">Unlock</button>
+          </div>
+          <p id="adminPasscodeStatus" class="admin-hint" style="margin-top:6px; margin-bottom:0; color:#ff80bf;"></p>
+        </div>
+
+        <!-- Unlocked Admin Product Manager -->
+        <div id="adminDashboard" class="admin-box hidden">
+          <div class="admin-dash-header">
+            <h5>Add / Manage Products</h5>
+            <button id="lockAdminBtn" class="text-btn">Lock</button>
+          </div>
+          
+          <form id="adminProductForm" class="admin-form">
+            <label>Product Name *</label>
+            <input type="text" id="prodName" placeholder="e.g., 3in1 Face Cream" required />
+
+            <div class="form-row-2">
+              <div>
+                <label>Price (JMD $) *</label>
+                <input type="number" id="prodPrice" placeholder="4500" min="1" required />
+              </div>
+              <div>
+                <label>Discount (%)</label>
+                <input type="number" id="prodDiscount" placeholder="0" min="0" max="90" value="0" />
+              </div>
+            </div>
+
+            <label>Category</label>
+            <select id="prodCategory">
+              <option value="Face Care">Face Care</option>
+              <option value="Body Care">Body Care</option>
+              <option value="Soaps & Washes">Soaps & Washes</option>
+              <option value="Treatments">Treatments</option>
+            </select>
+
+            <label>Product Description *</label>
+            <textarea id="prodDesc" rows="2" placeholder="Benefits, ingredients & usage..." required></textarea>
+
+            <label>Upload Product Image (Cloudinary) *</label>
+            <input type="file" id="prodImageFile" accept="image/*" class="file-input" />
+            <input type="text" id="prodImagePath" placeholder="Or paste external image URL / path" />
+
+            <button type="submit" id="publishProductBtn" class="btn-magenta full-width">
+              <i class="fa-solid fa-cloud-arrow-up"></i> Publish Product to Store
+            </button>
+          </form>
+
+          <div class="admin-manage-list">
+            <h6>Store Catalog (<span id="adminProductCount">0</span>)</h6>
+            <div id="adminItemsList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Social Links -->
+      <div class="drawer-socials">
+        <a href="https://instagram.com/goddesstone_skincare" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://tiktok.com/@goddesstone_skincare" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://wa.me/18765597994" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <div class="hero-media">
+      <img src="hero image.png" alt="Godesstone Skincare Luxury Collection" class="hero-bg-img" onerror="this.style.display='none'" />
+      <div class="hero-gradient-overlay"></div>
+    </div>
+
+    <div class="hero-content container">
+      <span class="hero-eyebrow"><i class="fa-solid fa-sparkles"></i> SKIN BRIGHTENING & BODY CARE</span>
+      <h1 class="hero-title">GLOW LIKE A <span class="diamond-text">GODDESS</span></h1>
+      <p class="hero-subtitle">
+        Luxury complexion-perfecting formulas trusted by over 38.1K beauties across Kingston, Portmore, Florida & Worldwide.
+      </p>
+      <div class="hero-actions">
+        <a href="#collection" class="btn-magenta">Shop Best Sellers</a>
+        <a href="#results" class="btn-outline-diamond">See Real Results</a>
+      </div>
+      <div class="hero-badges">
+        <span><i class="fa-solid fa-location-dot"></i> Kingston • Portmore • Florida</span>
+        <span><i class="fa-solid fa-plane-departure"></i> Jamaica & Worldwide Shipping</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Most Loved Essentials (Image-Only Running Carousel Above Bestsellers) -->
+  <section id="essentials" class="essentials-marquee-section">
+    <div class="essentials-header">
+      <span class="section-tag">CUSTOMER FAVORITES</span>
+      <h2>Our Most Loved Essentials</h2>
+    </div>
+
+    <div class="essentials-slider-viewport">
+      <div id="essentialsMovingTrack" class="essentials-moving-track"></div>
+    </div>
+  </section>
+
+  <!-- Editorial Bestsellers Section -->
+  <section id="collection" class="catalog-section container">
+    <div class="bestsellers-header-row">
+      <h2 id="catalogSectionHeading">Bestsellers</h2>
+      <button id="viewAllProductsBtn" class="view-all-link">View all products &rsaquo;</button>
+    </div>
+
+    <!-- Editorial Product Grid -->
+    <div id="productGrid" class="product-grid"></div>
+  </section>
+
+  <!-- Show Results Section (Solid Frame Fitted Exactly to Image) -->
+  <section id="results" class="results-section">
+    <div class="container results-grid">
+      <div class="results-image-frame">
+        <img src="image1.jpg" alt="Godesstone Skincare Real Customer Before and After Results" class="results-img" onerror="this.src='logo.png'" />
+        <div class="results-badge-tag">VERIFIED GODDESS GLOW</div>
+      </div>
+
+      <div class="results-copy">
+        <span class="section-tag">VISIBLE TRANSFORMATIONS</span>
+        <h2>Real Skin. Real Results.</h2>
+        <p class="results-lead">
+          Our signature regimen—combining the <strong>3in1 Face Cream</strong>, <strong>Raw African Soap</strong>, and <strong>Spot Corrector</strong>—visibly fades hyperpigmentation, dark spots, and uneven texture while restoring luminous radiance.
+        </p>
+        <ul class="results-checklist">
+          <li><i class="fa-solid fa-check"></i> Targets stubborn dark marks, blemishes & uneven tone</li>
+          <li><i class="fa-solid fa-check"></i> Formulated for radiant, silky-smooth face & body glow</li>
+          <li><i class="fa-solid fa-check"></i> Trusted by 38,100+ customers in Jamaica & the Diaspora</li>
+        </ul>
+        <a href="#collection" class="btn-magenta">Shop The Regimen</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Store Locations & Shipping Info Banner -->
+  <section id="locations" class="locations-section container">
+    <div class="locations-grid">
+      <div class="info-tile">
+        <div class="tile-icon"><i class="fa-solid fa-store"></i></div>
+        <h3>Kingston Flagship</h3>
+        <p>The Bargain Mall, Shop #1, Clock Tower Plaza, Kingston, Jamaica.</p>
+      </div>
+      <div class="info-tile">
+        <div class="tile-icon"><i class="fa-solid fa-truck-fast"></i></div>
+        <h3>Portmore & Islandwide</h3>
+        <p>Fast local delivery across all 14 parishes in Jamaica via Knutsford Express & local couriers.</p>
+      </div>
+      <div class="info-tile">
+        <div class="tile-icon"><i class="fa-solid fa-earth-americas"></i></div>
+        <h3>Florida & Worldwide</h3>
+        <p>International shipping available to the USA, UK, Canada & the Caribbean.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shopping Bag & Checkout Drawer -->
+  <div id="cartOverlay" class="overlay"></div>
+  <aside id="cartDrawer" class="side-drawer right-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-title"><i class="fa-solid fa-bag-shopping"></i> Your Goddess Bag</span>
+      <button id="closeCartDrawer" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="drawer-body cart-drawer-body">
+      <div id="cartItemsContainer" class="cart-items-list"></div>
+
+      <!-- Shipping & Address Section -->
+      <div id="checkoutDetailsSection" class="checkout-form-box hidden">
+        <h4>Delivery & Shipping Destination</h4>
+        
+        <label>Full Name *</label>
+        <input type="text" id="custName" placeholder="Enter your full name" required />
+
+        <label>Phone / WhatsApp Number *</label>
+        <input type="tel" id="custPhone" placeholder="e.g., 876-555-0199" required />
+
+        <label>Shipping Region *</label>
+        <select id="shippingZone">
+          <option value="kingston_portmore">Kingston & St. Andrew / Portmore (JMD $800)</option>
+          <option value="jamaica_parish">Other Jamaica Parish - Knutsford / Courier (JMD $1,500)</option>
+          <option value="international">International / Florida / USA / UK / Canada (JMD $5,500)</option>
+        </select>
+
+        <!-- Jamaica Parishes Selector -->
+        <div id="parishSelectGroup">
+          <label>Select Parish in Jamaica *</label>
+          <select id="jamaicaParish">
+            <option value="Kingston">Kingston</option>
+            <option value="St. Andrew">St. Andrew</option>
+            <option value="St. Catherine (Portmore / Spanish Town)">St. Catherine (Portmore / Spanish Town)</option>
+            <option value="Clarendon">Clarendon</option>
+            <option value="Manchester">Manchester</option>
+            <option value="St. Elizabeth">St. Elizabeth</option>
+            <option value="Westmoreland">Westmoreland</option>
+            <option value="Hanover">Hanover</option>
+            <option value="St. James (Montego Bay)">St. James (Montego Bay)</option>
+            <option value="Trelawny">Trelawny</option>
+            <option value="St. Ann">St. Ann</option>
+            <option value="St. Mary">St. Mary</option>
+            <option value="Portland">Portland</option>
+            <option value="St. Thomas">St. Thomas</option>
+          </select>
+        </div>
+
+        <!-- International Country Field -->
+        <div id="internationalCountryGroup" class="hidden">
+          <label>Country & State / Province *</label>
+          <input type="text" id="intlCountry" placeholder="e.g., Florida, USA or London, UK" />
+        </div>
+
+        <label>Street Address / Knutsford Branch *</label>
+        <textarea id="custAddress" rows="2" placeholder="Enter full street address, apartment, or Knutsford Express pickup location..." required></textarea>
+
+        <div class="order-summary-totals">
+          <div class="summary-line"><span>Subtotal</span><span id="bagSubtotal">JMD $0</span></div>
+          <div class="summary-line"><span>Shipping</span><span id="bagShipping">JMD $800</span></div>
+          <div class="summary-line total"><span>Total</span><span id="bagGrandTotal">JMD $0</span></div>
+        </div>
+
+        <p class="no-refund-checkout-note">
+          <i class="fa-solid fa-shield-halved"></i> By completing checkout, you agree to our <strong>NO REFUND</strong> policy. After WiPay payment succeeds, you will be redirected to WhatsApp with your pre-filled order receipt to press Send.
+        </p>
+
+        <button id="payWithWipayBtn" class="btn-wipay full-width">
+          <i class="fa-solid fa-credit-card"></i> Pay
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- WiPay Gateway Simulation & Post-Payment WhatsApp Redirect Modal -->
+  <div id="wipayModal" class="modal-backdrop hidden">
+    <div class="modal-card wipay-modal-card">
+      <div class="wipay-header">
+        <span class="wipay-brand">WiPay Caribbean Secure Checkout</span>
+        <button id="closeWipayModal" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="wipayModalBody" class="wipay-body"></div>
+    </div>
+  </div>
+
+  <!-- Customer Login / Account Modal (Firebase Email & Password + Firestore Profile) -->
+  <div id="customerModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Goddess VIP Account</h3>
+        <button id="closeCustomerModal" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- Signed-In Customer View -->
+      <div id="customerSignedInView" class="hidden" style="text-align:center; padding: 10px 0;">
+        <p style="font-size:0.95rem; color:#fff; margin-bottom:6px;">Welcome back, <strong id="signedInCustName">Goddess</strong>!</p>
+        <p id="signedInCustEmail" style="font-size:0.82rem; color:var(--diamond-muted); margin-bottom:16px;"></p>
+        <button id="customerSignOutBtn" class="btn-outline-diamond full-width">Sign Out</button>
+      </div>
+
+      <!-- Sign In / Register Tabs -->
+      <div id="customerAuthForms">
+        <div class="auth-tabs">
+          <button type="button" id="tabSignInBtn" class="auth-tab-btn active">Sign In</button>
+          <button type="button" id="tabRegisterBtn" class="auth-tab-btn">Create Account</button>
+        </div>
+
+        <p id="customerAuthStatus" class="auth-status-msg"></p>
+
+        <form id="customerLoginForm" class="modal-form">
+          <div id="registerOnlyFields" class="hidden">
+            <label>Full Name *</label>
+            <input type="text" id="loginCustName" placeholder="Your Full Name" />
+            <label>WhatsApp Number *</label>
+            <input type="tel" id="loginCustPhone" placeholder="876-000-0000" />
+          </div>
+
+          <label>Email Address *</label>
+          <input type="email" id="loginCustEmail" placeholder="you@example.com" required />
+
+          <label>Password *</label>
+          <input type="password" id="loginCustPassword" placeholder="Minimum 6 characters" minlength="6" required />
+
+          <button type="submit" id="customerAuthSubmitBtn" class="btn-magenta full-width">Sign In</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Contact Button (Pink & Black Theme — 876-559-7994) -->
+  <a href="https://wa.me/18765597994?text=Hello%20Godesstone%20Skincare!%20I%20have%20a%20question%20about%20your%20products." 
+     class="whatsapp-float" 
+     target="_blank" 
+     rel="noopener" 
+     aria-label="Chat with Godesstone Skincare on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span class="whatsapp-tooltip">Chat with Us</span>
+  </a>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Godesstone Skincare Logo" class="footer-logo" onerror="this.src='images/logo.png'" />
+        <p>GLOW LIKE A GODDESS • Skin Brightening & Body Care.<br>Kingston | Portmore | Florida • Jamaica & International Shipping.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#essentials">Our Most Loved Essentials</a></li>
+          <li><a href="#collection">Shop All Bestsellers</a></li>
+          <li><a href="#results">Before & After Results</a></li>
+          <li><a href="#locations">Kingston & Portmore Locations</a></li>
+          <li><span>Policy: Strictly NO REFUND</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-connect">
+        <h4>Connect With Us</h4>
+        <p>WhatsApp: <a href="https://wa.me/18765597994" target="_blank" rel="noopener">876-559-7994</a></p>
+        <div class="footer-social-icons">
+          <a href="https://instagram.com/goddesstone_skincare" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://tiktok.com/@goddesstone_skincare" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="https://wa.me/18765597994" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span id="currentYear"></span> Godesstone Skincare. All Rights Reserved. | Site by <strong>MS Media</strong></p>
+    </div>
+  </footer>
+
+  <script type="module">
+    /* ==========================================================================
+       GODESSTONE SKINCARE — FIREBASE FIRESTORE, CLOUDINARY, AUTH & WIPAY ENGINE
+       ========================================================================== */
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      deleteDoc,
+      updateDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyCWYpe4naCEuIDbi0oEXbTbunFcwaHV_UY",
+      authDomain: "godesstone-skincare.firebaseapp.com",
+      projectId: "godesstone-skincare",
+      storageBucket: "godesstone-skincare.firebasestorage.app",
+      messagingSenderId: "1018193632877",
+      appId: "1:1018193632877:web:769f01c144735dbacae964",
+      measurementId: "G-5L9EMVHC4L"
+    };
+
+    // Cloudinary configuration (unsigned upload preset from Cloudinary Dashboard)
+    const CLOUDINARY_CLOUD_NAME = "ygk0dsch";
+    const CLOUDINARY_UPLOAD_PRESET = "godesstone_products";
+
+    // Initialize Firebase services
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    const OWNER_WHATSAPP = "18765597994";
+    const FALLBACK_ADMIN_PASSCODE = "4047";
+    const STORAGE_KEYS = {
+      CART: "goddess_tone_cart_v1",
+      WISHLIST: "goddess_tone_wishlist_v1"
+    };
+
+    let products = [];
+    let cart = JSON.parse(localStorage.getItem(STORAGE_KEYS.CART)) || [];
+    let wishlist = JSON.parse(localStorage.getItem(STORAGE_KEYS.WISHLIST)) || [];
+    let searchQuery = "";
+    let toastTimeout = null;
+    let isRegisterMode = false;
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatJMD(amount) {
+      return `JMD $${Number(amount).toLocaleString()}`;
+    }
+
+    function getEffectivePrice(product) {
+      const discount = Number(product.discount) || 0;
+      if (discount <= 0) return Number(product.price);
+      return Math.round(Number(product.price) * (1 - discount / 100));
+    }
+
+    function saveCart() {
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("cartToast");
+      const msgEl = document.getElementById("cartToastMessage");
+      msgEl.textContent = message;
+      toast.classList.add("show");
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    /* ==========================================================================
+       CLOUDINARY IMAGE UPLOAD HELPER
+       ========================================================================== */
+    async function uploadImageToCloudinary(file) {
+      if (
+        !CLOUDINARY_CLOUD_NAME ||
+        CLOUDINARY_CLOUD_NAME === "YOUR_CLOUDINARY_CLOUD_NAME" ||
+        !CLOUDINARY_UPLOAD_PRESET ||
+        CLOUDINARY_UPLOAD_PRESET === "YOUR_UNSIGNED_UPLOAD_PRESET"
+      ) {
+        throw new Error("Please set CLOUDINARY_CLOUD_NAME and CLOUDINARY_UPLOAD_PRESET in index.html first.");
+      }
+
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+      const response = await fetch(
+        `https://api.cloudinary.com/v1_1/${encodeURIComponent(CLOUDINARY_CLOUD_NAME)}/image/upload`,
+        {
+          method: "POST",
+          body: formData
+        }
+      );
+
+      const data = await response.json();
+      if (!response.ok || !data.secure_url) {
+        throw new Error(data.error?.message || "Cloudinary upload failed.");
+      }
+
+      return data.secure_url;
+    }
+
+    /* ==========================================================================
+       REAL-TIME FIRESTORE PRODUCTS LISTENER
+       Updates BOTH Bestsellers AND Our Most Loved Essentials whenever uploaded
+       ========================================================================== */
+    function initFirestoreProductsListener() {
+      const productsRef = collection(db, "products");
+      const q = query(productsRef, orderBy("createdAt", "desc"));
+
+      onSnapshot(
+        q,
+        (snapshot) => {
+          if (!snapshot.empty) {
+            products = snapshot.docs.map((docSnap) => ({
+              id: docSnap.id,
+              isFirestore: true,
+              ...docSnap.data()
+            }));
+          } else {
+            products = [];
+          }
+          renderProducts();
+          renderEssentialsCarousel();
+          renderAdminProductList();
+        },
+        (err) => {
+          console.warn("Firestore products listener fallback:", err.message);
+          renderProducts();
+          renderEssentialsCarousel();
+          renderAdminProductList();
+        }
+      );
+    }
+
+    async function toggleWishlist(productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+
+      const isAlreadyLiked = wishlist.includes(productId);
+      const currentLikes = typeof product.likes === "number" ? product.likes : 25;
+      const updatedLikes = isAlreadyLiked ? Math.max(0, currentLikes - 1) : currentLikes + 1;
+
+      if (isAlreadyLiked) {
+        wishlist = wishlist.filter((id) => id !== productId);
+      } else {
+        wishlist.push(productId);
+      }
+
+      localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify(wishlist));
+      product.likes = updatedLikes;
+      renderProducts();
+
+      if (product.isFirestore) {
+        try {
+          await updateDoc(doc(db, "products", productId), { likes: updatedLikes });
+        } catch (err) {
+          console.warn("Could not update Firestore likes:", err.message);
+        }
+      }
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const filtered = products.filter((p) => {
+        return (
+          p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          p.description.toLowerCase().includes(searchQuery.toLowerCase())
+        );
+      });
+
+      if (filtered.length === 0) {
+        const emptyMsg = products.length === 0
+          ? "No products published yet. Open Menu -> Store Owner Admin Panel to add your first product."
+          : "No products matched your search. Try another keyword!";
+        grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--diamond-muted); padding: 40px 0;">${emptyMsg}</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((product) => {
+          const finalPrice = getEffectivePrice(product);
+          const hasDiscount = Number(product.discount) > 0;
+          const isLiked = wishlist.includes(product.id);
+          const count = typeof product.likes === "number" ? product.likes : 25;
+          const rating = product.rating || "4.9";
+          const reviews = product.reviews || 128;
+
+          return `
+            <article class="editorial-product-card">
+              <div class="editorial-img-tile">
+                ${hasDiscount ? `<span class="discount-badge">-${escapeHTML(product.discount)}% OFF</span>` : ""}
+                <button class="wishlist-heart-btn ${isLiked ? "liked" : ""}" data-like-id="${escapeHTML(product.id)}" aria-label="Like Product">
+                  <i class="${isLiked ? "fa-solid" : "fa-regular"} fa-heart"></i>
+                  <span>${count}</span>
+                </button>
+                <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy" onerror="this.src='logo.png'" />
+                <button class="tile-quick-add" data-add-id="${escapeHTML(product.id)}">
+                  <i class="fa-solid fa-bag-shopping"></i> Add to Bag
+                </button>
+              </div>
+              <div class="editorial-meta">
+                <h3 class="editorial-title">${escapeHTML(product.name)}</h3>
+                <div class="editorial-price-row">
+                  <span class="price-current">${formatJMD(finalPrice)}</span>
+                  ${hasDiscount ? `<span class="price-original">${formatJMD(product.price)}</span>` : ""}
+                </div>
+                <div class="editorial-rating">
+                  <span class="stars">★★★★★</span>
+                  <span>${escapeHTML(rating)} (${escapeHTML(reviews)})</span>
+                </div>
+                <p class="editorial-short-desc">${escapeHTML(product.description)}</p>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    /* Image-Only Running Marquee for Our Most Loved Essentials */
+    function renderEssentialsCarousel() {
+      const track = document.getElementById("essentialsMovingTrack");
+      if (!track) return;
+
+      if (products.length === 0) {
+        track.innerHTML = "";
+        return;
+      }
+
+      const sliderItems = [...products, ...products];
+      track.innerHTML = sliderItems
+        .map((product) => {
+          return `
+            <div class="essential-motion-card" data-add-id="${escapeHTML(product.id)}" title="${escapeHTML(product.name)}">
+              <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy" onerror="this.src='logo.png'" />
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function addToCart(productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: getEffectivePrice(product),
+          image: product.image,
+          qty: 1
+        });
+      }
+
+      saveCart();
+      updateCartUI();
+
+      const badge = document.getElementById("cartCountBadge");
+      badge.classList.remove("pulse");
+      void badge.offsetWidth;
+      badge.classList.add("pulse");
+      setTimeout(() => badge.classList.remove("pulse"), 300);
+
+      showToast(`Added "${product.name}" to your bag`);
+    }
+
+    function updateItemQty(productId, delta) {
+      const idx = cart.findIndex((item) => item.id === productId);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCart();
+      updateCartUI();
+    }
+
+    function getShippingFee() {
+      const zone = document.getElementById("shippingZone").value;
+      if (zone === "kingston_portmore") return 800;
+      if (zone === "jamaica_parish") return 1500;
+      return 5500;
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById("cartCountBadge");
+      const container = document.getElementById("cartItemsContainer");
+      const checkoutBox = document.getElementById("checkoutDetailsSection");
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      badge.textContent = totalItems;
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color: var(--diamond-muted); padding: 36px 0;">Your Goddess Bag is currently empty.</p>`;
+        checkoutBox.classList.add("hidden");
+        return;
+      }
+
+      checkoutBox.classList.remove("hidden");
+
+      container.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="cart-item">
+            <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" onerror="this.src='logo.png'" />
+            <div class="cart-item-details">
+              <div class="cart-item-title">${escapeHTML(item.name)}</div>
+              <div class="cart-item-price">${formatJMD(item.price * item.qty)}</div>
+              <div class="qty-controls">
+                <button class="qty-btn" data-qty-id="${escapeHTML(item.id)}" data-delta="-1">-</button>
+                <span>${item.qty}</span>
+                <button class="qty-btn" data-qty-id="${escapeHTML(item.id)}" data-delta="1">+</button>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = getShippingFee();
+      const grandTotal = subtotal + shipping;
+
+      document.getElementById("bagSubtotal").textContent = formatJMD(subtotal);
+      document.getElementById("bagShipping").textContent = formatJMD(shipping);
+      document.getElementById("bagGrandTotal").textContent = formatJMD(grandTotal);
+    }
+
+    function buildWhatsAppOrderURL(orderDetails) {
+      const itemsLines = orderDetails.items
+        .map((item) => `• ${item.qty}x ${item.name} — ${formatJMD(item.price * item.qty)}`)
+        .join("\n");
+
+      const message =
+        `👑 *NEW PAID ORDER — GODESSTONE SKINCARE* 👑\n` +
+        `----------------------------------\n` +
+        `*Order ID:* ${orderDetails.orderId}\n` +
+        `*Payment Status:* ✅ PAID VIA WIPAY\n` +
+        `*Customer:* ${orderDetails.customerName}\n` +
+        `*Phone:* ${orderDetails.customerPhone}\n` +
+        `*Destination:* ${orderDetails.destination}\n` +
+        `*Delivery Address:* ${orderDetails.address}\n` +
+        `----------------------------------\n` +
+        `*ITEMS ORDERED:*\n${itemsLines}\n` +
+        `----------------------------------\n` +
+        `*Subtotal:* ${formatJMD(orderDetails.subtotal)}\n` +
+        `*Shipping:* ${formatJMD(orderDetails.shipping)}\n` +
+        `*TOTAL PAID:* ${formatJMD(orderDetails.total)}\n` +
+        `----------------------------------\n` +
+        `Please confirm dispatch of my Godesstone Skincare order! ✨`;
+
+      return `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(message)}`;
+    }
+
+    function initiateWiPayCheckout() {
+      const custName = document.getElementById("custName").value.trim();
+      const custPhone = document.getElementById("custPhone").value.trim();
+      const custAddress = document.getElementById("custAddress").value.trim();
+      const zone = document.getElementById("shippingZone").value;
+
+      if (!custName || !custPhone || !custAddress) {
+        alert("Please complete your Name, Phone Number, and Delivery Address before paying.");
+        return;
+      }
+
+      let destination = "";
+      if (zone === "international") {
+        const country = document.getElementById("intlCountry").value.trim();
+        if (!country) {
+          alert("Please enter your Country & State/Province for International Shipping.");
+          return;
+        }
+        destination = `International (${country})`;
+      } else {
+        const parish = document.getElementById("jamaicaParish").value;
+        destination = `Jamaica — ${parish}`;
+      }
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = getShippingFee();
+      const total = subtotal + shipping;
+      const orderId = "GT-" + Math.floor(100000 + Math.random() * 900000);
+
+      const orderPayload = {
+        orderId,
+        customerName: custName,
+        customerPhone: custPhone,
+        destination,
+        address: custAddress,
+        items: [...cart],
+        subtotal,
+        shipping,
+        total
+      };
+
+      const modal = document.getElementById("wipayModal");
+      const modalBody = document.getElementById("wipayModalBody");
+
+      modalBody.innerHTML = `
+        <div style="text-align:center; padding: 10px 0;">
+          <p style="font-size:0.85rem; color: var(--diamond-muted); margin-bottom:6px;">Merchant: <strong>Godesstone Skincare</strong></p>
+          <h3 style="font-size:1.5rem; color:#fff; margin-bottom:14px;">${formatJMD(total)}</h3>
+          <div style="background: var(--bg-obsidian); padding:12px; border-radius:10px; border:1px solid var(--border-subtle); text-align:left; font-size:0.82rem; margin-bottom:16px;">
+            <div><strong>Order Ref:</strong> ${orderId}</div>
+            <div><strong>Customer:</strong> ${escapeHTML(custName)}</div>
+            <div><strong>Ship To:</strong> ${escapeHTML(destination)}</div>
+          </div>
+          <button id="confirmWipaySuccessBtn" class="btn-wipay full-width">
+            <i class="fa-solid fa-lock"></i> Complete WiPay Card Payment
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove("hidden");
+
+      document.getElementById("confirmWipaySuccessBtn").addEventListener("click", async () => {
+        const whatsappRedirectUrl = buildWhatsAppOrderURL(orderPayload);
+
+        try {
+          await addDoc(collection(db, "orders"), {
+            ...orderPayload,
+            status: "paid_wipay",
+            createdAt: serverTimestamp()
+          });
+        } catch (err) {
+          console.warn("Order log skipped:", err.message);
+        }
+
+        modalBody.innerHTML = `
+          <div style="text-align:center; padding: 14px 0;">
+            <div style="font-size:2.6rem; color:#25d366; margin-bottom:10px;"><i class="fa-solid fa-circle-check"></i></div>
+            <h3 style="color:#fff; margin-bottom:8px;">WiPay Payment Successful!</h3>
+            <p style="font-size:0.86rem; color: var(--diamond-muted); margin-bottom:18px;">
+              Redirecting you to WhatsApp with your pre-filled order receipt. Just tap <strong>Send</strong> so we can pack & ship your order immediately!
+            </p>
+            <a href="${whatsappRedirectUrl}" target="_blank" rel="noopener" class="btn-magenta full-width" style="background:#25d366; box-shadow:none;">
+              <i class="fa-brands fa-whatsapp"></i> Open WhatsApp & Send Order Now
+            </a>
+          </div>
+        `;
+
+        cart = [];
+        saveCart();
+        updateCartUI();
+        closeAllDrawers();
+
+        setTimeout(() => {
+          window.location.href = whatsappRedirectUrl;
+        }, 1400);
+      });
+    }
+
+    /* ==========================================================================
+       FIREBASE ADMIN PASSCODE VERIFICATION & CLOUDINARY PRODUCT UPLOAD
+       ========================================================================== */
+    async function verifyAdminPasscodeWithFirestore() {
+      const enteredPasscode = document.getElementById("adminPasscodeInput").value.trim();
+      const statusEl = document.getElementById("adminPasscodeStatus");
+      const unlockBtn = document.getElementById("unlockAdminBtn");
+
+      if (!enteredPasscode) {
+        statusEl.textContent = "Please enter the owner passcode.";
+        return;
+      }
+
+      unlockBtn.disabled = true;
+      statusEl.textContent = "Verifying passcode in Firebase...";
+
+      try {
+        const adminDocRef = doc(db, "settings", "admin");
+        const adminSnap = await getDoc(adminDocRef);
+
+        let validPasscode = FALLBACK_ADMIN_PASSCODE;
+
+        if (adminSnap.exists() && adminSnap.data().passcode) {
+          validPasscode = String(adminSnap.data().passcode);
+        } else {
+          await setDoc(adminDocRef, {
+            passcode: FALLBACK_ADMIN_PASSCODE,
+            updatedAt: serverTimestamp()
+          });
+        }
+
+        if (enteredPasscode === validPasscode) {
+          statusEl.textContent = "";
+          document.getElementById("adminLoginGate").classList.add("hidden");
+          document.getElementById("adminDashboard").classList.remove("hidden");
+          document.getElementById("adminPasscodeInput").value = "";
+        } else {
+          statusEl.textContent = "Incorrect Owner Passcode.";
+        }
+      } catch (err) {
+        console.error("Admin passcode check error:", err);
+        statusEl.textContent = "Firebase error: " + err.message;
+      } finally {
+        unlockBtn.disabled = false;
+      }
+    }
+
+    function renderAdminProductList() {
+      const list = document.getElementById("adminItemsList");
+      const count = document.getElementById("adminProductCount");
+      count.textContent = products.length;
+
+      if (products.length === 0) {
+        list.innerHTML = `<p style="font-size:0.78rem; color:var(--diamond-muted); padding:6px 0;">No products in catalog yet.</p>`;
+        return;
+      }
+
+      list.innerHTML = products
+        .map(
+          (p) => `
+          <div class="admin-item-row">
+            <span><strong>${escapeHTML(p.name)}</strong> (${formatJMD(getEffectivePrice(p))})</span>
+            ${
+              p.isFirestore
+                ? `<button class="delete-prod-btn" data-delete-id="${escapeHTML(p.id)}">Remove</button>`
+                : `<span style="font-size:0.72rem; color:var(--diamond-muted);">Default</span>`
+            }
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    async function deleteProductFromFirestore(id) {
+      try {
+        await deleteDoc(doc(db, "products", id));
+        showToast("Product removed from Firebase");
+      } catch (err) {
+        alert("Failed to remove product: " + err.message);
+      }
+    }
+
+    async function handleAdminAddProduct(e) {
+      e.preventDefault();
+
+      const publishBtn = document.getElementById("publishProductBtn");
+      const name = document.getElementById("prodName").value.trim();
+      const price = Number(document.getElementById("prodPrice").value);
+      const discount = Number(document.getElementById("prodDiscount").value) || 0;
+      const category = document.getElementById("prodCategory").value;
+      const description = document.getElementById("prodDesc").value.trim();
+      const fileInput = document.getElementById("prodImageFile");
+      const pathInput = document.getElementById("prodImagePath").value.trim();
+
+      const file = fileInput.files && fileInput.files[0];
+      if (!file && !pathInput) {
+        alert("Please select an image file to upload to Cloudinary or enter an image URL.");
+        return;
+      }
+
+      publishBtn.disabled = true;
+      publishBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Uploading to Cloudinary...`;
+
+      try {
+        let imageUrl = pathInput || "logo.png";
+
+        if (file) {
+          imageUrl = await uploadImageToCloudinary(file);
+        }
+
+        const newProductData = {
+          name,
+          price,
+          discount,
+          category,
+          likes: 1,
+          rating: "5.0",
+          reviews: 1,
+          description,
+          image: imageUrl,
+          createdAt: serverTimestamp()
+        };
+
+        const docRef = await addDoc(collection(db, "products"), newProductData);
+
+        if (!products.some((p) => p.id === docRef.id)) {
+          products.unshift({
+            id: docRef.id,
+            isFirestore: true,
+            ...newProductData
+          });
+          renderProducts();
+          renderEssentialsCarousel();
+          renderAdminProductList();
+        }
+
+        e.target.reset();
+        showToast(`"${name}" added to Bestsellers & Most Loved Essentials!`);
+      } catch (err) {
+        console.error("Cloudinary/Firestore publish error:", err);
+        alert("Error publishing product: " + err.message);
+      } finally {
+        publishBtn.disabled = false;
+        publishBtn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Publish Product to Store`;
+      }
+    }
+
+    /* ==========================================================================
+       FIREBASE CUSTOMER AUTHENTICATION (EMAIL & PASSWORD + FIRESTORE PROFILE)
+       ========================================================================== */
+    function setCustomerAuthMode(registerMode) {
+      isRegisterMode = registerMode;
+      document.getElementById("tabSignInBtn").classList.toggle("active", !registerMode);
+      document.getElementById("tabRegisterBtn").classList.toggle("active", registerMode);
+      document.getElementById("registerOnlyFields").classList.toggle("hidden", !registerMode);
+      document.getElementById("loginCustName").required = registerMode;
+      document.getElementById("loginCustPhone").required = registerMode;
+      document.getElementById("customerAuthSubmitBtn").textContent = registerMode ? "Create Goddess Account" : "Sign In";
+      document.getElementById("customerAuthStatus").textContent = "";
+    }
+
+    async function handleCustomerAuthSubmit(e) {
+      e.preventDefault();
+      const statusEl = document.getElementById("customerAuthStatus");
+      const submitBtn = document.getElementById("customerAuthSubmitBtn");
+      const email = document.getElementById("loginCustEmail").value.trim();
+      const password = document.getElementById("loginCustPassword").value;
+
+      submitBtn.disabled = true;
+      statusEl.textContent = isRegisterMode ? "Creating account..." : "Signing in...";
+
+      try {
+        if (isRegisterMode) {
+          const name = document.getElementById("loginCustName").value.trim();
+          const phone = document.getElementById("loginCustPhone").value.trim();
+
+          const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+          await setDoc(doc(db, "customers", userCredential.user.uid), {
+            uid: userCredential.user.uid,
+            name,
+            email,
+            phone,
+            createdAt: serverTimestamp()
+          });
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+        }
+
+        statusEl.textContent = "";
+        e.target.reset();
+        document.getElementById("customerModal").classList.add("hidden");
+        showToast("Signed in to Godesstone VIP!");
+      } catch (err) {
+        statusEl.textContent = err.message.replace("Firebase: ", "");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    }
+
+    function initCustomerAuthListener() {
+      onAuthStateChanged(auth, async (user) => {
+        const accountLabel = document.getElementById("accountLabel");
+        const signedInView = document.getElementById("customerSignedInView");
+        const authForms = document.getElementById("customerAuthForms");
+
+        if (!user) {
+          accountLabel.textContent = "Login";
+          signedInView.classList.add("hidden");
+          authForms.classList.remove("hidden");
+          return;
+        }
+
+        signedInView.classList.remove("hidden");
+        authForms.classList.add("hidden");
+        document.getElementById("signedInCustEmail").textContent = user.email;
+
+        try {
+          const profileSnap = await getDoc(doc(db, "customers", user.uid));
+          if (profileSnap.exists()) {
+            const data = profileSnap.data();
+            const firstName = (data.name || user.email.split("@")[0]).split(" ")[0];
+            accountLabel.textContent = firstName;
+            document.getElementById("signedInCustName").textContent = data.name || firstName;
+            document.getElementById("custName").value = data.name || "";
+            document.getElementById("custPhone").value = data.phone || "";
+          } else {
+            const fallbackName = user.email.split("@")[0];
+            accountLabel.textContent = fallbackName;
+            document.getElementById("signedInCustName").textContent = fallbackName;
+          }
+        } catch (err) {
+          accountLabel.textContent = user.email.split("@")[0];
+        }
+      });
+    }
+
+    function openDrawer(drawerId, overlayId) {
+      closeAllDrawers();
+      const drawer = document.getElementById(drawerId);
+      const overlay = document.getElementById(overlayId);
+      if (drawer) {
+        drawer.classList.add("open");
+        drawer.setAttribute("aria-hidden", "false");
+      }
+      if (overlay) {
+        overlay.classList.add("active");
+      }
+    }
+
+    function closeAllDrawers() {
+      document.querySelectorAll(".side-drawer").forEach((d) => {
+        d.classList.remove("open");
+        d.setAttribute("aria-hidden", "true");
+      });
+      document.querySelectorAll(".overlay").forEach((o) => o.classList.remove("active"));
+    }
+
+    function resetSearch() {
+      searchQuery = "";
+      document.getElementById("desktopSearchInput").value = "";
+      document.getElementById("mobileSearchInput").value = "";
+      renderProducts();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+      renderProducts();
+      renderEssentialsCarousel();
+      updateCartUI();
+      renderAdminProductList();
+      initFirestoreProductsListener();
+      initCustomerAuthListener();
+
+      document.body.addEventListener("click", (e) => {
+        const likeBtn = e.target.closest("[data-like-id]");
+        if (likeBtn) {
+          e.stopPropagation();
+          toggleWishlist(likeBtn.dataset.likeId);
+          return;
+        }
+
+        const addBtn = e.target.closest("[data-add-id]");
+        if (addBtn) {
+          addToCart(addBtn.dataset.addId);
+          return;
+        }
+
+        const qtyBtn = e.target.closest("[data-qty-id]");
+        if (qtyBtn) {
+          updateItemQty(qtyBtn.dataset.qtyId, Number(qtyBtn.dataset.delta));
+          return;
+        }
+
+        const delBtn = e.target.closest("[data-delete-id]");
+        if (delBtn) {
+          deleteProductFromFirestore(delBtn.dataset.deleteId);
+        }
+      });
+
+      document.getElementById("menuToggle").addEventListener("click", () => openDrawer("navDrawer", "navDrawerOverlay"));
+      document.getElementById("closeNavDrawer").addEventListener("click", closeAllDrawers);
+      document.getElementById("navDrawerOverlay").addEventListener("click", closeAllDrawers);
+
+      document.getElementById("cartToggleBtn").addEventListener("click", () => openDrawer("cartDrawer", "cartOverlay"));
+      document.getElementById("closeCartDrawer").addEventListener("click", closeAllDrawers);
+      document.getElementById("cartOverlay").addEventListener("click", closeAllDrawers);
+
+      document.querySelectorAll(".drawer-link").forEach((link) => {
+        link.addEventListener("click", closeAllDrawers);
+      });
+
+      document.getElementById("desktopSearchInput").addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderProducts();
+      });
+
+      document.getElementById("mobileSearchToggle").addEventListener("click", () => {
+        document.getElementById("mobileSearchBar").classList.toggle("open");
+      });
+
+      document.getElementById("closeMobileSearch").addEventListener("click", () => {
+        document.getElementById("mobileSearchBar").classList.remove("open");
+      });
+
+      document.getElementById("mobileSearchInput").addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderProducts();
+      });
+
+      document.getElementById("viewAllProductsBtn").addEventListener("click", resetSearch);
+
+      document.getElementById("shippingZone").addEventListener("change", (e) => {
+        const isIntl = e.target.value === "international";
+        document.getElementById("parishSelectGroup").classList.toggle("hidden", isIntl);
+        document.getElementById("internationalCountryGroup").classList.toggle("hidden", !isIntl);
+        updateCartUI();
+      });
+
+      document.getElementById("payWithWipayBtn").addEventListener("click", initiateWiPayCheckout);
+      document.getElementById("closeWipayModal").addEventListener("click", () => {
+        document.getElementById("wipayModal").classList.add("hidden");
+      });
+
+      document.getElementById("toggleAdminPanelBtn").addEventListener("click", () => {
+        const dash = document.getElementById("adminDashboard");
+        const gate = document.getElementById("adminLoginGate");
+        if (!dash.classList.contains("hidden")) {
+          dash.classList.add("hidden");
+        } else {
+          gate.classList.toggle("hidden");
+        }
+      });
+
+      document.getElementById("unlockAdminBtn").addEventListener("click", verifyAdminPasscodeWithFirestore);
+
+      document.getElementById("lockAdminBtn").addEventListener("click", () => {
+        document.getElementById("adminDashboard").classList.add("hidden");
+      });
+
+      document.getElementById("adminProductForm").addEventListener("submit", handleAdminAddProduct);
+
+      document.getElementById("loginModalBtn").addEventListener("click", () => {
+        document.getElementById("customerModal").classList.remove("hidden");
+      });
+
+      document.getElementById("closeCustomerModal").addEventListener("click", () => {
+        document.getElementById("customerModal").classList.add("hidden");
+      });
+
+      document.getElementById("tabSignInBtn").addEventListener("click", () => setCustomerAuthMode(false));
+      document.getElementById("tabRegisterBtn").addEventListener("click", () => setCustomerAuthMode(true));
+      document.getElementById("customerLoginForm").addEventListener("submit", handleCustomerAuthSubmit);
+
+      document.getElementById("customerSignOutBtn").addEventListener("click", async () => {
+        await signOut(auth);
+        document.getElementById("customerModal").classList.add("hidden");
+        showToast("Signed out");
+      });
+    });
+  </script>
+</body>
+</html>
