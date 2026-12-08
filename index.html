@@ -1220,6 +1220,7 @@
     }
 
     .ba-video-box {
+      position: relative;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1244,6 +1245,32 @@
       background: #000000;
       transform: translateZ(0);
       will-change: transform;
+    }
+
+    .video-speaker-btn {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      z-index: 4;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(7, 7, 9, 0.82);
+      border: 1px solid var(--magenta-primary);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+      transition: var(--transition);
+    }
+
+    .video-speaker-btn:hover {
+      background: var(--magenta-primary);
+      color: #ffffff;
+      transform: scale(1.06);
     }
 
     @media (max-width: 767px) {
@@ -1278,6 +1305,14 @@
 
       .ba-video-box video {
         border-radius: 8px;
+      }
+
+      .video-speaker-btn {
+        right: 14px;
+        bottom: 14px;
+        width: 36px;
+        height: 36px;
+        font-size: 0.88rem;
       }
     }
 
@@ -2720,19 +2755,25 @@
     <div class="container">
       <div class="ba-videos-row">
         <div class="ba-video-box">
-          <video id="promoVideo1" controls playsinline preload="metadata">
+          <video id="promoVideo1" autoplay loop muted playsinline preload="metadata">
             <source src="video1.mp4" type="video/mp4" />
             <source src="video1.webm" type="video/webm" />
             Your browser does not support HTML5 video.
           </video>
+          <button type="button" class="video-speaker-btn" data-video-target="promoVideo1" aria-label="Unmute video 1" aria-pressed="false">
+            <i class="fa-solid fa-volume-xmark"></i>
+          </button>
         </div>
 
         <div class="ba-video-box">
-          <video id="promoVideo2" controls playsinline preload="metadata">
+          <video id="promoVideo2" autoplay loop muted playsinline preload="metadata">
             <source src="video2.mp4" type="video/mp4" />
             <source src="video2.webm" type="video/webm" />
             Your browser does not support HTML5 video.
           </video>
+          <button type="button" class="video-speaker-btn" data-video-target="promoVideo2" aria-label="Unmute video 2" aria-pressed="false">
+            <i class="fa-solid fa-volume-xmark"></i>
+          </button>
         </div>
       </div>
     </div>
@@ -4116,17 +4157,74 @@
       renderProducts();
     }
 
+    function initShowcaseVideos() {
+      const videoIds = ["promoVideo1", "promoVideo2"];
+      const videos = videoIds
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      videos.forEach((vid) => {
+        vid.muted = true;
+        vid.volume = 1.0;
+        vid.controls = false;
+        vid.removeAttribute("controls");
+      });
+
+      document.querySelectorAll(".video-speaker-btn").forEach((btn, idx) => {
+        const targetId = btn.dataset.videoTarget;
+        const vid = document.getElementById(targetId);
+        const icon = btn.querySelector("i");
+        if (!vid) return;
+
+        const syncSpeakerState = () => {
+          const isMuted = vid.muted;
+          btn.setAttribute("aria-pressed", String(!isMuted));
+          btn.setAttribute("aria-label", isMuted ? `Unmute video ${idx + 1}` : `Mute video ${idx + 1}`);
+          if (icon) {
+            icon.className = isMuted ? "fa-solid fa-volume-xmark" : "fa-solid fa-volume-high";
+          }
+        };
+
+        syncSpeakerState();
+
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          vid.muted = !vid.muted;
+          if (!vid.muted) {
+            vid.volume = 1.0;
+            vid.play().catch(() => {});
+          }
+          syncSpeakerState();
+        });
+
+        vid.addEventListener("volumechange", syncSpeakerState);
+      });
+
+      if ("IntersectionObserver" in window && videos.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const vid = entry.target;
+              if (entry.isIntersecting) {
+                vid.play().catch(() => {});
+              } else {
+                vid.pause();
+              }
+            });
+          },
+          { threshold: 0.35 }
+        );
+
+        videos.forEach((vid) => observer.observe(vid));
+      } else {
+        videos.forEach((vid) => vid.play().catch(() => {}));
+      }
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("currentYear").textContent = new Date().getFullYear();
 
-      // Ensure advertising videos have sound enabled
-      ["promoVideo1", "promoVideo2"].forEach((vidId) => {
-        const vid = document.getElementById(vidId);
-        if (vid) {
-          vid.muted = false;
-          vid.volume = 1.0;
-        }
-      });
+      initShowcaseVideos();
 
       renderBundleOptionsGrid();
       renderProducts();
