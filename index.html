@@ -3,14 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://api.cloudinary.com;" />
   <title>Godesstone Skincare | Glow Like A Goddess</title>
   <meta name="description" content="Luxury Skin Brightening & Body Care. Located in Kingston, Portmore & Florida. Jamaica & Worldwide Shipping." />
-  
+  <meta name="keywords" content="Godesstone Skincare, skin brightening, face cream, body cream, spot corrector, Raw African soap, product bundles, Kingston, Portmore, Florida, Jamaica skincare" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://godesstoneskincare.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Godesstone Skincare | Glow Like A Goddess" />
+  <meta property="og:description" content="Luxury Skin Brightening & Body Care. Located in Kingston, Portmore & Florida. Jamaica & Worldwide Shipping." />
+  <meta property="og:image" content="hero image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Godesstone Skincare | Glow Like A Goddess" />
+  <meta name="twitter:description" content="Luxury Skin Brightening & Body Care. Located in Kingston, Portmore & Florida. Jamaica & Worldwide Shipping." />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "Godesstone Skincare",
+      "description": "Luxury Skin Brightening & Body Care. Located in Kingston, Portmore & Florida. Jamaica & Worldwide Shipping.",
+      "currenciesAccepted": "USD",
+      "telephone": [
+        "+1-876-559-7994",
+        "+1-561-888-7638"
+      ],
+      "address": [
+        {
+          "@type": "PostalAddress",
+          "streetAddress": "The Bargain Mall, Shop #1, Clock Tower Plaza",
+          "addressLocality": "Kingston",
+          "addressCountry": "JM"
+        },
+        {
+          "@type": "PostalAddress",
+          "addressLocality": "Portmore",
+          "addressCountry": "JM"
+        },
+        {
+          "@type": "PostalAddress",
+          "addressRegion": "FL",
+          "addressCountry": "US"
+        }
+      ]
+    }
+  </script>
+
   <!-- Luxury Editorial & Modern Sans Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
+
   <!-- Font Awesome for Crisp Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
@@ -38,6 +82,10 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: auto;
     }
 
     body {
@@ -250,7 +298,6 @@
       transform: scale(1.35);
     }
 
-    /* Subtle Non-Intrusive Toast Notification when Adding to Bag */
     .cart-toast {
       position: fixed;
       top: 84px;
@@ -457,24 +504,193 @@
     }
 
     /* ==========================================================================
+       CROSS-WAY HORIZONTAL STRIPS (PRODUCTS, BUNDLES & BEFORE/AFTER)
+       ========================================================================== */
+    .crossway-strip {
+      display: flex;
+      flex-direction: row;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--magenta-primary) var(--bg-surface);
+    }
+
+    .crossway-strip::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .crossway-strip::-webkit-scrollbar-thumb {
+      background: var(--magenta-primary);
+      border-radius: 999px;
+    }
+
+    .crossway-strip > * {
+      scroll-snap-align: start;
+      flex: 0 0 calc(50% - 7px);
+      min-width: 180px;
+    }
+
+    @media (min-width: 768px) {
+      .crossway-strip > * {
+        flex: 0 0 calc(25% - 11px);
+        min-width: 245px;
+      }
+    }
+
+    /* 3 Single-Image Before & After Slots Across the Strip */
+    .ba-three-slot-strip > * {
+      flex: 0 0 85%;
+      min-width: 240px;
+    }
+
+    @media (min-width: 768px) {
+      .ba-three-slot-strip > * {
+        flex: 0 0 calc(33.333% - 10px);
+        min-width: 280px;
+      }
+    }
+
+    .editorial-promo-banner {
+      background: linear-gradient(135deg, var(--bg-card) 0%, #1c1022 100%);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 28px 18px;
+      text-align: center;
+    }
+
+    .editorial-promo-banner h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+      color: #ffffff;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .editorial-promo-banner p {
+      font-size: 0.88rem;
+      color: var(--diamond-muted);
+      max-width: 620px;
+      margin: 0 auto 14px;
+    }
+
+    .editorial-cta-pill {
+      display: inline-block;
+      background: rgba(7, 7, 9, 0.72);
+      color: #ffffff;
+      border: 1px solid var(--magenta-primary);
+      padding: 8px 22px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .editorial-cta-pill:hover {
+      background: var(--magenta-primary);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       SIGNATURE BRIGHTENING DUO — CLEAR BACKGROUND IMAGE & SEE-THROUGH TEXT
+       ========================================================================== */
+    .split-feature-card {
+      position: relative;
+      min-height: 340px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      margin: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .split-feature-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 1;
+      filter: brightness(1.04) contrast(1.04);
+      z-index: 1;
+    }
+
+    .split-feature-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-height: 340px;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .see-through-copy {
+      background: rgba(7, 7, 9, 0.22);
+      backdrop-filter: blur(2px);
+      border-radius: 12px;
+      padding: 14px 20px;
+      max-width: 580px;
+      opacity: 0.84;
+    }
+
+    .see-through-tag {
+      display: inline-block;
+      color: #ff66ba;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin-bottom: 6px;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    .see-through-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.8vw, 2rem);
+      color: rgba(255, 255, 255, 0.86);
+      margin-bottom: 8px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    .see-through-desc {
+      font-size: 0.88rem;
+      color: rgba(232, 236, 245, 0.82);
+      margin: 0 auto 14px;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ==========================================================================
        OUR MOST LOVED ESSENTIALS (Image-Only Running Marquee Above Bestsellers)
        ========================================================================== */
     .essentials-marquee-section {
       background: linear-gradient(180deg, var(--bg-obsidian) 0%, #120b16 50%, var(--bg-obsidian) 100%);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 54px 0;
+      padding: 46px 0;
       overflow: hidden;
     }
 
     .essentials-header {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       padding: 0 18px;
     }
 
     .essentials-header h2 {
       font-family: var(--font-display);
-      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
       color: #ffffff;
       margin-bottom: 4px;
     }
@@ -488,7 +704,7 @@
     .essentials-moving-track {
       display: flex;
       width: max-content;
-      gap: 20px;
+      gap: 16px;
       padding: 6px 0;
       animation: essentialsGlide 30s linear infinite;
     }
@@ -507,9 +723,9 @@
     }
 
     .essential-motion-card {
-      width: 220px;
-      height: 220px;
-      border-radius: 16px;
+      width: 190px;
+      height: 190px;
+      border-radius: 12px;
       overflow: hidden;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -537,19 +753,19 @@
     }
 
     /* ==========================================================================
-       PRODUCT BUNDLES SECTION (Below Our Most Loved Essentials)
+       PRODUCT BUNDLES SECTION (Cross-Way Strip)
        ========================================================================== */
     .bundles-section {
       background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-obsidian) 100%);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 64px 0;
+      padding: 56px 0;
     }
 
     .bundles-grid {
       display: grid;
       grid-template-columns: auto 1fr;
       align-items: center;
-      gap: 44px;
+      gap: 36px;
     }
 
     .bundles-image-frame {
@@ -558,9 +774,9 @@
       width: fit-content;
       max-width: 100%;
       justify-self: center;
-      border-radius: 20px;
+      border-radius: 16px;
       overflow: hidden;
-      border: 2.5px solid var(--magenta-primary);
+      border: 2px solid var(--magenta-primary);
       box-shadow: 0 20px 50px rgba(255, 0, 140, 0.22);
       background: #070709;
       line-height: 0;
@@ -570,67 +786,189 @@
       width: auto;
       max-width: 100%;
       height: auto;
-      max-height: 520px;
+      max-height: 460px;
       display: block;
     }
 
     .bundles-badge-tag {
       position: absolute;
-      bottom: 14px;
-      left: 14px;
-      background: rgba(7, 7, 9, 0.9);
+      bottom: 12px;
+      left: 12px;
+      background: rgba(7, 7, 9, 0.92);
       border: 1px solid var(--magenta-primary);
       color: #ffffff;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.1em;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
       line-height: 1.2;
     }
 
     .bundles-copy h2 {
       font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.5vw, 2.55rem);
+      font-size: clamp(1.65rem, 3.2vw, 2.4rem);
       color: #ffffff;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .bundles-lead {
       color: var(--diamond-silver);
-      font-size: 1rem;
-      margin-bottom: 24px;
+      font-size: 0.96rem;
+      margin-bottom: 20px;
       max-width: 560px;
     }
 
+    .bundle-options-section {
+      padding: 44px 18px 20px;
+      scroll-margin-top: 90px;
+    }
+
+    .bundle-options-grid {
+      margin-top: 18px;
+    }
+
+    .bundle-option-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: var(--transition);
+    }
+
+    .bundle-option-card:hover {
+      border-color: var(--magenta-primary);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(255, 0, 140, 0.18);
+    }
+
+    .bundle-card-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 10px;
+    }
+
+    .bundle-card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bundle-option-tag {
+      display: inline-block;
+      color: var(--magenta-primary);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .bundle-option-title {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .bundle-option-price-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .bundle-option-desc {
+      font-size: 0.78rem;
+      color: var(--diamond-muted);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .bundle-option-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: var(--diamond-silver);
+    }
+
+    .bundle-option-list li {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .bundle-option-list i {
+      color: var(--magenta-primary);
+      font-size: 0.72rem;
+      flex-shrink: 0;
+    }
+
+    .bundle-option-link {
+      width: 100%;
+      color: #ffffff;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--magenta-primary);
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .bundle-option-link:hover {
+      background: var(--magenta-primary);
+      color: #ffffff;
+    }
+
     /* ==========================================================================
-       CATALOG / BESTSELLERS SECTION
+       CATALOG / BESTSELLERS SECTION (Cross-Way Strip)
        ========================================================================== */
     .catalog-section {
-      padding: 64px 18px 80px;
+      padding: 56px 18px 64px;
     }
 
     .bestsellers-header-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .bestsellers-header-row h2 {
       font-family: var(--font-display);
-      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      font-size: clamp(1.45rem, 2.8vw, 2.1rem);
       color: #ffffff;
       font-weight: 600;
+      letter-spacing: 0.04em;
     }
 
     .view-all-link {
       background: transparent;
       border: none;
       color: var(--diamond-silver);
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -643,33 +981,29 @@
       color: var(--magenta-primary);
     }
 
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 26px 20px;
-    }
-
     .editorial-product-card {
       display: flex;
       flex-direction: column;
-      background: transparent;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px;
       transition: var(--transition);
+    }
+
+    .editorial-product-card:hover {
+      border-color: rgba(255, 0, 140, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
     }
 
     .editorial-img-tile {
       position: relative;
-      aspect-ratio: 1 / 1.08;
-      border-radius: 14px;
+      aspect-ratio: 1 / 1.05;
+      border-radius: 10px;
       overflow: hidden;
       background: linear-gradient(145deg, #1b1722 0%, #101016 100%);
-      border: 1px solid var(--border-subtle);
-      margin-bottom: 12px;
-      transition: var(--transition);
-    }
-
-    .editorial-product-card:hover .editorial-img-tile {
-      border-color: rgba(255, 0, 140, 0.55);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      margin-bottom: 10px;
     }
 
     .editorial-img-tile img {
@@ -685,36 +1019,35 @@
 
     .discount-badge {
       position: absolute;
-      top: 10px;
-      left: 10px;
+      top: 8px;
+      left: 8px;
       background: var(--magenta-primary);
       color: #fff;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       z-index: 2;
     }
 
-    /* Heart Button with Live Increasing Like Counter */
     .wishlist-heart-btn {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      height: 32px;
-      padding: 0 10px;
+      top: 8px;
+      right: 8px;
+      height: 30px;
+      padding: 0 9px;
       border-radius: 999px;
-      background: rgba(7, 7, 9, 0.72);
+      background: rgba(7, 7, 9, 0.78);
       backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       cursor: pointer;
       z-index: 2;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       transition: var(--transition);
     }
@@ -728,28 +1061,28 @@
     }
 
     .tile-quick-add {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      right: 10px;
-      background: rgba(7, 7, 9, 0.88);
-      backdrop-filter: blur(8px);
+      width: 100%;
+      margin-top: 10px;
+      background: var(--bg-obsidian);
       color: #ffffff;
       border: 1px solid var(--magenta-primary);
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      padding: 9px 10px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       transition: var(--transition);
     }
 
     .tile-quick-add:hover {
       background: var(--magenta-primary);
+      color: #ffffff;
     }
 
     .editorial-meta {
@@ -758,10 +1091,11 @@
       align-items: flex-start;
       text-align: left;
       padding: 0 2px;
+      flex: 1;
     }
 
     .editorial-title {
-      font-size: 0.98rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: #ffffff;
       margin-bottom: 3px;
@@ -771,18 +1105,18 @@
     .editorial-price-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
+      gap: 7px;
+      margin-bottom: 3px;
     }
 
     .price-current {
-      font-size: 0.94rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
       color: var(--diamond-silver);
     }
 
     .price-original {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--diamond-muted);
       text-decoration: line-through;
     }
@@ -791,19 +1125,19 @@
       display: flex;
       align-items: center;
       gap: 5px;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--diamond-muted);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .editorial-rating .stars {
       color: var(--magenta-primary);
       letter-spacing: 1px;
-      font-size: 0.74rem;
+      font-size: 0.7rem;
     }
 
     .editorial-short-desc {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--diamond-muted);
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -812,20 +1146,231 @@
     }
 
     /* ==========================================================================
-       SHOW RESULTS SECTION (Snug Solid Frame Fitting the Image Exactly)
+       BEFORE & AFTER SECTION (3 SINGLE BEFORE+AFTER IMAGE SLOTS)
        ========================================================================== */
+    .before-after-section {
+      background: var(--bg-obsidian);
+      border-top: 1px solid var(--border-subtle);
+      padding: 64px 0 48px;
+    }
+
+    .before-after-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 28px;
+      padding: 0 18px;
+    }
+
+    .before-after-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .before-after-header p {
+      color: var(--diamond-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Single Before & After image slot (1 image showing before & after) */
+    .ba-single-slot {
+      cursor: pointer;
+    }
+
+    .ba-single-slot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* ==========================================================================
+       SEPARATE VIDEO SECTION — GODESSTONE IN MOTION (SIDE-BY-SIDE MOBILE SCROLL)
+       ========================================================================== */
+    .videos-showcase-section {
+      background: linear-gradient(180deg, #101015 0%, var(--bg-obsidian) 100%);
+      border-top: 1px solid var(--border-subtle);
+      padding: 56px 0;
+      overflow: hidden;
+    }
+
+    .videos-showcase-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 26px;
+      padding: 0 18px;
+    }
+
+    .videos-showcase-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .videos-showcase-header p {
+      color: var(--diamond-muted);
+      font-size: 0.9rem;
+    }
+
+    .ba-videos-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .ba-video-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 8px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .ba-video-box:hover {
+      border-color: rgba(255, 0, 140, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .ba-video-box video {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      background: #000000;
+      transform: translateZ(0);
+      will-change: transform;
+    }
+
+    @media (max-width: 767px) {
+      .ba-videos-row {
+        display: flex;
+        flex-direction: row;
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 12px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--magenta-primary) var(--bg-surface);
+      }
+
+      .ba-videos-row::-webkit-scrollbar {
+        height: 5px;
+      }
+
+      .ba-videos-row::-webkit-scrollbar-thumb {
+        background: var(--magenta-primary);
+        border-radius: 999px;
+      }
+
+      .ba-video-box {
+        flex: 0 0 84%;
+        min-width: 265px;
+        scroll-snap-align: start;
+        padding: 6px;
+        border-radius: 12px;
+      }
+
+      .ba-video-box video {
+        border-radius: 8px;
+      }
+    }
+
+    /* Clean Lightbox Viewer for Before & After Images */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 8, 0.9);
+      backdrop-filter: blur(8px);
+      z-index: 1400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-card {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--magenta-primary);
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      padding: 16px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
+      text-align: center;
+    }
+
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .lightbox-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      color: #ffffff;
+      text-align: left;
+    }
+
+    .lightbox-close-btn {
+      background: rgba(255, 0, 140, 0.16);
+      border: 1px solid var(--magenta-primary);
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .lightbox-close-btn:hover {
+      background: var(--magenta-primary);
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 72vh;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .lightbox-caption {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--diamond-muted);
+    }
+
     .results-section {
       background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-obsidian) 100%);
       border-top: 1px solid var(--border-subtle);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 76px 0;
+      padding: 68px 0;
     }
 
     .results-grid {
       display: grid;
       grid-template-columns: auto 1fr;
       align-items: center;
-      gap: 48px;
+      gap: 44px;
     }
 
     .results-image-frame {
@@ -834,9 +1379,9 @@
       width: fit-content;
       max-width: 100%;
       justify-self: center;
-      border-radius: 20px;
+      border-radius: 18px;
       overflow: hidden;
-      border: 2.5px solid var(--magenta-primary);
+      border: 2px solid var(--magenta-primary);
       box-shadow: 0 20px 50px rgba(255, 0, 140, 0.22);
       background: #070709;
       line-height: 0;
@@ -846,56 +1391,57 @@
       width: auto;
       max-width: 100%;
       height: auto;
-      max-height: 580px;
+      max-height: 540px;
       display: block;
     }
 
     .results-badge-tag {
       position: absolute;
-      bottom: 14px;
-      left: 14px;
-      background: rgba(7, 7, 9, 0.9);
+      bottom: 12px;
+      left: 12px;
+      background: rgba(7, 7, 9, 0.92);
       border: 1px solid var(--magenta-primary);
       color: #ffffff;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.1em;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
       line-height: 1.2;
+      pointer-events: none;
     }
 
     .section-tag {
       display: inline-block;
       color: var(--magenta-primary);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.14em;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .results-copy h2 {
       font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.5vw, 2.6rem);
+      font-size: clamp(1.65rem, 3.2vw, 2.45rem);
       color: #ffffff;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .results-lead {
       color: var(--diamond-silver);
-      font-size: 1rem;
-      margin-bottom: 20px;
+      font-size: 0.98rem;
+      margin-bottom: 18px;
     }
 
     .results-checklist {
       list-style: none;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .results-checklist li {
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       color: var(--diamond-muted);
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -909,46 +1455,55 @@
        LOCATIONS & SHIPPING TILES
        ========================================================================== */
     .locations-section {
-      padding: 68px 18px;
+      padding: 60px 18px;
     }
 
     .locations-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      gap: 20px;
     }
 
     .info-tile {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 28px 24px;
+      border-radius: 14px;
+      padding: 24px 20px;
       text-align: center;
     }
 
     .tile-icon {
-      width: 50px;
-      height: 50px;
-      margin: 0 auto 14px;
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
       border-radius: 50%;
       background: rgba(255, 0, 140, 0.15);
       color: var(--magenta-primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
     }
 
     .info-tile h3 {
       font-family: var(--font-display);
-      font-size: 1.15rem;
-      margin-bottom: 8px;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
       color: #ffffff;
     }
 
     .info-tile p {
       color: var(--diamond-muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+    }
+
+    .info-tile a {
+      color: var(--diamond-silver);
+      text-decoration: none;
+    }
+
+    .info-tile a:hover {
+      color: var(--magenta-primary);
     }
 
     /* ==========================================================================
@@ -1070,7 +1625,6 @@
       color: #ff80bf;
     }
 
-    /* Admin Panel Inside Drawer */
     .admin-access-btn {
       width: 100%;
       background: linear-gradient(90deg, #24101d, #3a122a);
@@ -1143,6 +1697,18 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .admin-subdivider {
+      margin-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 14px;
+    }
+
+    .admin-subdivider h5 {
+      font-size: 0.9rem;
+      color: #ffffff;
       margin-bottom: 10px;
     }
 
@@ -1271,6 +1837,69 @@
       cursor: pointer;
     }
 
+    .shipping-qty-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .shipping-qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .shipping-qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shipping-qty-controls input {
+      width: 58px;
+      margin-bottom: 0;
+      text-align: center;
+      padding: 6px 8px;
+    }
+
+    .shipping-breakdown-box {
+      background: rgba(255, 0, 140, 0.08);
+      border: 1px solid rgba(255, 0, 140, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+    }
+
+    .shipping-breakdown-title {
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .shipping-breakdown-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--diamond-muted);
+      margin-bottom: 4px;
+    }
+
+    .shipping-breakdown-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .shipping-breakdown-line strong {
+      color: var(--diamond-silver);
+    }
+
     .checkout-form-box {
       border-top: 1px solid var(--border-subtle);
       padding-top: 16px;
@@ -1336,7 +1965,6 @@
       transform: translateY(-1px);
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1547,12 +2175,9 @@
     }
 
     /* ==========================================================================
-       MOBILE RESPONSIVENESS (Strict 2-Column Product Layout on Mobile Devices)
+       MOBILE RESPONSIVENESS
        ========================================================================== */
     @media (max-width: 960px) {
-      .product-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
       .bundles-grid,
       .results-grid {
         grid-template-columns: 1fr;
@@ -1596,24 +2221,43 @@
         box-shadow: none;
         backdrop-filter: blur(4px);
       }
-      /* Strict 2-Column Editorial Product Grid on Mobile */
-      .product-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 18px 12px;
+      .bundle-options-section {
+        padding: 36px 14px 16px;
+      }
+      .bundle-option-card {
+        padding: 12px 10px;
+        border-radius: 10px;
+        gap: 10px;
+      }
+      .bundle-option-title {
+        font-size: 0.88rem;
+        margin-bottom: 4px;
+      }
+      .bundle-option-desc {
+        font-size: 0.72rem;
+        margin-bottom: 6px;
+      }
+      .bundle-option-list {
+        font-size: 0.74rem;
+        gap: 4px;
+      }
+      .bundle-option-link {
+        padding: 8px 8px;
+        font-size: 0.68rem;
       }
       .editorial-title {
-        font-size: 0.88rem;
+        font-size: 0.84rem;
       }
       .price-current {
-        font-size: 0.86rem;
+        font-size: 0.82rem;
       }
       .tile-quick-add {
-        padding: 7px 8px;
-        font-size: 0.74rem;
+        padding: 8px 6px;
+        font-size: 0.68rem;
       }
       .essential-motion-card {
-        width: 165px;
-        height: 165px;
+        width: 155px;
+        height: 155px;
       }
     }
   </style>
@@ -1698,15 +2342,18 @@
         <a href="#hero" class="drawer-link">Home</a>
         <a href="#essentials" class="drawer-link">Most Loved Essentials</a>
         <a href="#bundles" class="drawer-link">Product Bundles</a>
+        <a href="#bundle-options" class="drawer-link">Bundle Sets</a>
         <a href="#collection" class="drawer-link">Shop Bestsellers</a>
+        <a href="#before-after" class="drawer-link">Before &amp; After</a>
+        <a href="#videos" class="drawer-link">Video Showcase</a>
         <a href="#results" class="drawer-link">Real Results</a>
-        <a href="#locations" class="drawer-link">Store Locations & Shipping</a>
+        <a href="#locations" class="drawer-link">Store Locations &amp; Shipping</a>
       </nav>
 
       <div class="drawer-info-card">
         <h4><i class="fa-solid fa-location-dot"></i> Official Locations</h4>
         <p><strong>Kingston:</strong> The Bargain Mall, Shop #1, Clock Tower Plaza</p>
-        <p><strong>Portmore & Florida:</strong> Authorized Restock Hubs</p>
+        <p><strong>Portmore &amp; Florida:</strong> Authorized Restock Hubs • FL Phone: 1 (561) 888-7638</p>
         <p class="policy-note"><i class="fa-solid fa-circle-exclamation"></i> Strict Policy: <strong>NO REFUND</strong> on skincare items.</p>
       </div>
 
@@ -1732,15 +2379,15 @@
             <h5>Add / Manage Products</h5>
             <button id="lockAdminBtn" class="text-btn">Lock</button>
           </div>
-          
+
           <form id="adminProductForm" class="admin-form">
             <label>Product Name *</label>
             <input type="text" id="prodName" placeholder="e.g., 3in1 Face Cream" required />
 
             <div class="form-row-2">
               <div>
-                <label>Price (JMD $) *</label>
-                <input type="number" id="prodPrice" placeholder="4500" min="1" required />
+                <label>Price (USD $) *</label>
+                <input type="number" id="prodPrice" placeholder="35" min="1" step="0.01" required />
               </div>
               <div>
                 <label>Discount (%)</label>
@@ -1767,6 +2414,45 @@
               <i class="fa-solid fa-cloud-arrow-up"></i> Publish Product to Store
             </button>
           </form>
+
+          <!-- Admin Bundle Set Creator -->
+          <div class="admin-subdivider">
+            <h5>Add / Manage Bundle Sets</h5>
+            <form id="adminBundleForm" class="admin-form">
+              <label>Bundle Name *</label>
+              <input type="text" id="bundleName" placeholder="e.g., Goddess Glow Bundle" required />
+
+              <div class="form-row-2">
+                <div>
+                  <label>Price (USD $) *</label>
+                  <input type="number" id="bundlePrice" placeholder="85" min="1" step="0.01" required />
+                </div>
+                <div>
+                  <label>Bundle Tag</label>
+                  <input type="text" id="bundleTag" placeholder="e.g., BUNDLE 06" value="FEATURED BUNDLE" />
+                </div>
+              </div>
+
+              <label>Bundle Items (one per line or comma-separated) *</label>
+              <textarea id="bundleItems" rows="3" placeholder="Small face cream&#10;Med body cream&#10;Soap" required></textarea>
+
+              <label>Bundle Description *</label>
+              <textarea id="bundleDesc" rows="2" placeholder="Describe what this bundle targets..." required></textarea>
+
+              <label>Upload Bundle Image (Cloudinary)</label>
+              <input type="file" id="bundleImageFile" accept="image/*" class="file-input" />
+              <input type="text" id="bundleImagePath" placeholder="Or paste external image URL / path (defaults to img3.jpg)" />
+
+              <button type="submit" id="publishBundleBtn" class="btn-magenta full-width">
+                <i class="fa-solid fa-box-open"></i> Publish Bundle Set
+              </button>
+            </form>
+
+            <div class="admin-manage-list">
+              <h6>Custom Bundles (<span id="adminBundleCount">0</span>)</h6>
+              <div id="adminBundlesList"></div>
+            </div>
+          </div>
 
           <div class="admin-manage-list">
             <h6>Store Catalog (<span id="adminProductCount">0</span>)</h6>
@@ -1799,7 +2485,7 @@
       </p>
       <div class="hero-actions">
         <a href="#collection" class="btn-magenta">Shop Best Sellers</a>
-        <a href="#results" class="btn-outline-diamond">See Real Results</a>
+        <a href="#before-after" class="btn-outline-diamond">See Real Results</a>
       </div>
       <div class="hero-badges">
         <span><i class="fa-solid fa-location-dot"></i> Kingston • Portmore • Florida</span>
@@ -1807,6 +2493,14 @@
       </div>
     </div>
   </section>
+
+  <!-- Cross-Way Promo Banner -->
+  <div class="editorial-promo-banner">
+    <span class="section-tag">CURATED GLOW SETS</span>
+    <h3>COMPLETE ROUTINE BUNDLES & ISLANDWIDE DELIVERY</h3>
+    <p>Pair face creams, body creams, spot correctors, and soaps across Kingston, Portmore, Florida & Worldwide.</p>
+    <a href="#bundle-options" id="shopBundlesBannerBtn" class="editorial-cta-pill">Shop Bundles</a>
+  </div>
 
   <!-- Our Most Loved Essentials (Image-Only Running Carousel Above Bestsellers) -->
   <section id="essentials" class="essentials-marquee-section">
@@ -1819,6 +2513,34 @@
       <div id="essentialsMovingTrack" class="essentials-moving-track"></div>
     </div>
   </section>
+
+  <!-- Editorial Bestsellers Section (Cross-Way Strip) -->
+  <section id="collection" class="catalog-section container">
+    <div class="bestsellers-header-row">
+      <h2 id="catalogSectionHeading">GODESSTONE'S MOST WANTED</h2>
+      <button id="viewAllProductsBtn" class="view-all-link">View all products &rsaquo;</button>
+    </div>
+
+    <!-- Cross-Way Product Strip -->
+    <div id="productGrid" class="crossway-strip"></div>
+  </section>
+
+  <!-- Signature Brightening Duo Banner (Clear Background Image + See-Through Text) -->
+  <div class="container">
+    <div class="split-feature-card">
+      <img src="hero image.png" alt="Godesstone Skincare Complexion Regimen" onerror="this.src='logo.png'" />
+      <div class="split-feature-overlay">
+        <div class="see-through-copy">
+          <span class="see-through-tag">SIGNATURE BRIGHTENING DUO</span>
+          <h3 class="see-through-heading">EVEN TONE &amp; LUMINOUS RADIANCE</h3>
+          <p class="see-through-desc">
+            Targeted brightening formulas designed to help dim dark spots and smooth uneven skin texture.
+          </p>
+          <a href="#before-after" class="editorial-cta-pill">View Before &amp; After</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Product Bundles Section -->
   <section id="bundles" class="bundles-section">
@@ -1834,26 +2556,206 @@
         <p class="bundles-lead">
           Pair our signature brightening essentials together for a seamless daily face and body glow across Jamaica and worldwide.
         </p>
-        <a href="#collection" class="btn-magenta">Explore Products</a>
+        <a href="#bundle-options" id="exploreProductsBtn" class="btn-magenta">Explore Products</a>
+      </div>
+    </div>
+
+    <!-- Bundle Grid Options (Cross-Way Strip) -->
+    <div id="bundle-options" class="bundle-options-section container hidden">
+      <div class="bestsellers-header-row">
+        <h2>Bundle Sets</h2>
+        <a href="#collection" class="view-all-link">Shop individual items &rsaquo;</a>
+      </div>
+
+      <div id="bundleOptionsGrid" class="crossway-strip bundle-options-grid">
+        <article class="bundle-option-card">
+          <div>
+            <div class="bundle-card-img-wrap">
+              <img src="img3.jpg" alt="Starter Glow Bundle" loading="lazy" onerror="this.src='logo.png'" />
+            </div>
+            <span class="bundle-option-tag">Bundle 01</span>
+            <h3 class="bundle-option-title">Starter Glow Bundle</h3>
+            <div class="bundle-option-price-row">
+              <span class="price-current">$45.00</span>
+            </div>
+            <p class="bundle-option-desc">Essential brightening starter set for face and body radiance.</p>
+            <ul class="bundle-option-list">
+              <li><i class="fa-solid fa-sparkles"></i> Small face cream</li>
+              <li><i class="fa-solid fa-sparkles"></i> Med body cream</li>
+              <li><i class="fa-solid fa-sparkles"></i> Small spot corrector</li>
+              <li><i class="fa-solid fa-sparkles"></i> Soap</li>
+            </ul>
+          </div>
+          <a href="#cartDrawer" class="bundle-option-link" data-bundle-id="default-bundle-1">Add to Bag</a>
+        </article>
+
+        <article class="bundle-option-card">
+          <div>
+            <div class="bundle-card-img-wrap">
+              <img src="img3.jpg" alt="Radiance Oil Bundle" loading="lazy" onerror="this.src='logo.png'" />
+            </div>
+            <span class="bundle-option-tag">Bundle 02</span>
+            <h3 class="bundle-option-title">Radiance Oil Bundle</h3>
+            <div class="bundle-option-price-row">
+              <span class="price-current">$55.00</span>
+            </div>
+            <p class="bundle-option-desc">Adds nourishing body oil for extra moisture and luminous shine.</p>
+            <ul class="bundle-option-list">
+              <li><i class="fa-solid fa-sparkles"></i> Small face cream</li>
+              <li><i class="fa-solid fa-sparkles"></i> Med body cream</li>
+              <li><i class="fa-solid fa-sparkles"></i> Small spot corrector</li>
+              <li><i class="fa-solid fa-sparkles"></i> Body oil</li>
+              <li><i class="fa-solid fa-sparkles"></i> Soap</li>
+            </ul>
+          </div>
+          <a href="#cartDrawer" class="bundle-option-link" data-bundle-id="default-bundle-2">Add to Bag</a>
+        </article>
+
+        <article class="bundle-option-card">
+          <div>
+            <div class="bundle-card-img-wrap">
+              <img src="img3.jpg" alt="Complete Glow Bundle" loading="lazy" onerror="this.src='logo.png'" />
+            </div>
+            <span class="bundle-option-tag">Bundle 03</span>
+            <h3 class="bundle-option-title">Complete Glow Bundle</h3>
+            <div class="bundle-option-price-row">
+              <span class="price-current">$70.00</span>
+            </div>
+            <p class="bundle-option-desc">Full-size upgrade for consistent daily brightening and spot care.</p>
+            <ul class="bundle-option-list">
+              <li><i class="fa-solid fa-sparkles"></i> Med face cream</li>
+              <li><i class="fa-solid fa-sparkles"></i> Large body cream</li>
+              <li><i class="fa-solid fa-sparkles"></i> Medium spot corrector</li>
+              <li><i class="fa-solid fa-sparkles"></i> Body oil</li>
+              <li><i class="fa-solid fa-sparkles"></i> Soap</li>
+            </ul>
+          </div>
+          <a href="#cartDrawer" class="bundle-option-link" data-bundle-id="default-bundle-3">Add to Bag</a>
+        </article>
+
+        <article class="bundle-option-card">
+          <div>
+            <div class="bundle-card-img-wrap">
+              <img src="img3.jpg" alt="Deluxe Large Bundle" loading="lazy" onerror="this.src='logo.png'" />
+            </div>
+            <span class="bundle-option-tag">Bundle 04</span>
+            <h3 class="bundle-option-title">Deluxe Large Bundle</h3>
+            <div class="bundle-option-price-row">
+              <span class="price-current">$90.00</span>
+            </div>
+            <p class="bundle-option-desc">Generous large sizes crafted for long-lasting glow routines.</p>
+            <ul class="bundle-option-list">
+              <li><i class="fa-solid fa-sparkles"></i> Large face cream</li>
+              <li><i class="fa-solid fa-sparkles"></i> Large Body cream</li>
+              <li><i class="fa-solid fa-sparkles"></i> Large spot corrector</li>
+              <li><i class="fa-solid fa-sparkles"></i> Large soap</li>
+              <li><i class="fa-solid fa-sparkles"></i> Body oil</li>
+            </ul>
+          </div>
+          <a href="#cartDrawer" class="bundle-option-link" data-bundle-id="default-bundle-4">Add to Bag</a>
+        </article>
+
+        <article class="bundle-option-card">
+          <div>
+            <div class="bundle-card-img-wrap">
+              <img src="img3.jpg" alt="Ultimate XL Bundle" loading="lazy" onerror="this.src='logo.png'" />
+            </div>
+            <span class="bundle-option-tag">Bundle 05</span>
+            <h3 class="bundle-option-title">Ultimate XL Bundle</h3>
+            <div class="bundle-option-price-row">
+              <span class="price-current">$115.00</span>
+            </div>
+            <p class="bundle-option-desc">Our maximum-value bundle featuring extra-large care and 1b Raw African soap.</p>
+            <ul class="bundle-option-list">
+              <li><i class="fa-solid fa-sparkles"></i> Large Face cream</li>
+              <li><i class="fa-solid fa-sparkles"></i> Xtra Large body cream</li>
+              <li><i class="fa-solid fa-sparkles"></i> Large spot corrector</li>
+              <li><i class="fa-solid fa-sparkles"></i> Body oil</li>
+              <li><i class="fa-solid fa-sparkles"></i> 1b Raw African soap</li>
+            </ul>
+          </div>
+          <a href="#cartDrawer" class="bundle-option-link" data-bundle-id="default-bundle-5">Add to Bag</a>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- Editorial Bestsellers Section -->
-  <section id="collection" class="catalog-section container">
-    <div class="bestsellers-header-row">
-      <h2 id="catalogSectionHeading">Bestsellers</h2>
-      <button id="viewAllProductsBtn" class="view-all-link">View all products &rsaquo;</button>
+  <!-- Dedicated Before & After Section (3 Image Slots — One Before & After Image Per Slot) -->
+  <section id="before-after" class="before-after-section">
+    <div class="before-after-header">
+      <span class="section-tag">BEFORE &amp; AFTER SHOWCASE</span>
+      <h2>Customer Skin Transformations</h2>
+      <p>Click any slot to view it cleanly, and scroll across 3 before &amp; after result images.</p>
     </div>
 
-    <!-- Editorial Product Grid -->
-    <div id="productGrid" class="product-grid"></div>
+    <div class="container">
+      <!-- 3 Single-Image Before & After Slots (Replace src & data-lightbox-src with your before/after image files) -->
+      <div class="crossway-strip ba-three-slot-strip">
+        <!-- Slot 1 -->
+        <div class="ba-single-slot" data-lightbox-src="before-after-1.jpg" data-lightbox-title="Before &amp; After Slot 1" data-lightbox-caption="Before and after skin transformation">
+          <img src="image2.jpg" alt="Before and after skin transformation 1" loading="lazy" />
+        </div>
+
+        <!-- Slot 2 -->
+        <div class="ba-single-slot" data-lightbox-src="before-after-2.jpg" data-lightbox-title="Before &amp; After Slot 2" data-lightbox-caption="Before and after skin transformation">
+          <img src="image3.jpg" alt="Before and after skin transformation 2" loading="lazy" />
+        </div>
+
+        <!-- Slot 3 -->
+        <div class="ba-single-slot" data-lightbox-src="before-after-3.jpg" data-lightbox-title="Before &amp; After Slot 3" data-lightbox-caption="Before and after skin transformation">
+          <img src="image4.jpg" alt="Before and after skin transformation 3" loading="lazy" />
+        </div>
+      </div>
+    </div>
   </section>
+
+  <!-- Separate Video Section (video1 & video2 Going Across the Page With Sound) -->
+  <section id="videos" class="videos-showcase-section">
+    <div class="videos-showcase-header">
+      <span class="section-tag">VIDEO SHOWCASE</span>
+      <h2>Godesstone In Motion</h2>
+      <p>Watch video1 and video2 side by side with sound on.</p>
+    </div>
+
+    <div class="container">
+      <div class="ba-videos-row">
+        <div class="ba-video-box">
+          <video id="promoVideo1" controls playsinline preload="metadata">
+            <source src="video1.mp4" type="video/mp4" />
+            <source src="video1.webm" type="video/webm" />
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+
+        <div class="ba-video-box">
+          <video id="promoVideo2" controls playsinline preload="metadata">
+            <source src="video2.mp4" type="video/mp4" />
+            <source src="video2.webm" type="video/webm" />
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Before & After Lightbox Viewer -->
+  <div id="beforeAfterLightbox" class="lightbox-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-card">
+      <div class="lightbox-top">
+        <h3 id="lightboxTitle" class="lightbox-title">Skin Transformation</h3>
+        <button type="button" id="closeLightboxBtn" class="lightbox-close-btn" aria-label="Close Before and After Viewer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <img id="lightboxImage" src="#" alt="Enlarged Before and After Skin Result" class="lightbox-img" onerror="this.src='logo.png'" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
 
   <!-- Show Results Section (Solid Frame Fitted Exactly to Image) -->
   <section id="results" class="results-section">
     <div class="container results-grid">
-      <div class="results-image-frame">
+      <div class="results-image-frame" data-lightbox-src="image1.jpg" data-lightbox-title="Verified Goddess Glow — Real Results" data-lightbox-caption="Our signature regimen visibly fades hyperpigmentation, dark spots, and uneven texture.">
         <img src="image1.jpg" alt="Godesstone Skincare Real Customer Before and After Results" class="results-img" onerror="this.src='logo.png'" />
         <div class="results-badge-tag">VERIFIED GODDESS GLOW</div>
       </div>
@@ -1865,9 +2767,9 @@
           Our signature regimen—combining the <strong>3in1 Face Cream</strong>, <strong>Raw African Soap</strong>, and <strong>Spot Corrector</strong>—visibly fades hyperpigmentation, dark spots, and uneven texture while restoring luminous radiance.
         </p>
         <ul class="results-checklist">
-          <li><i class="fa-solid fa-check"></i> Targets stubborn dark marks, blemishes & uneven tone</li>
-          <li><i class="fa-solid fa-check"></i> Formulated for radiant, silky-smooth face & body glow</li>
-          <li><i class="fa-solid fa-check"></i> Trusted by 38,100+ customers in Jamaica & the Diaspora</li>
+          <li><i class="fa-solid fa-check"></i> Targets stubborn dark marks, blemishes &amp; uneven tone</li>
+          <li><i class="fa-solid fa-check"></i> Formulated for radiant, silky-smooth face &amp; body glow</li>
+          <li><i class="fa-solid fa-check"></i> Trusted by 38,100+ customers in Jamaica &amp; the Diaspora</li>
         </ul>
         <a href="#collection" class="btn-magenta">Shop The Regimen</a>
       </div>
@@ -1884,13 +2786,13 @@
       </div>
       <div class="info-tile">
         <div class="tile-icon"><i class="fa-solid fa-truck-fast"></i></div>
-        <h3>Portmore & Islandwide</h3>
-        <p>Fast local delivery across all 14 parishes in Jamaica via Knutsford Express & local couriers.</p>
+        <h3>Portmore &amp; Islandwide</h3>
+        <p>Fast local delivery across all 14 parishes in Jamaica via Knutsford Express &amp; local couriers.</p>
       </div>
       <div class="info-tile">
         <div class="tile-icon"><i class="fa-solid fa-earth-americas"></i></div>
-        <h3>Florida & Worldwide</h3>
-        <p>International shipping available to the USA, UK, Canada & the Caribbean.</p>
+        <h3>Florida &amp; Worldwide</h3>
+        <p>International shipping available to the USA, UK, Canada &amp; the Caribbean. Tel: <a href="tel:+15618887638">1 (561) 888-7638</a>.</p>
       </div>
     </div>
   </section>
@@ -1908,28 +2810,41 @@
 
       <!-- Shipping & Address Section -->
       <div id="checkoutDetailsSection" class="checkout-form-box hidden">
-        <h4>Delivery & Shipping Destination</h4>
-        
+        <h4>Delivery &amp; Shipping Destination</h4>
+
         <label>Full Name *</label>
         <input type="text" id="custName" placeholder="Enter your full name" required />
 
         <label>Phone / WhatsApp Number *</label>
         <input type="tel" id="custPhone" placeholder="e.g., 876-555-0199" required />
 
+        <div class="shipping-qty-box">
+          <label for="shippingQtyInput" style="margin-bottom:0;">Quantity of Products Shipping</label>
+          <div class="shipping-qty-row">
+            <span id="shippingQtyHint" style="font-size:0.75rem; color:var(--diamond-muted);">Adjust units shipping</span>
+            <div class="shipping-qty-controls">
+              <button type="button" id="shipQtyMinusBtn" class="qty-btn" aria-label="Decrease shipping quantity">-</button>
+              <input type="number" id="shippingQtyInput" min="1" value="1" aria-label="Quantity of products shipping" />
+              <button type="button" id="shipQtyPlusBtn" class="qty-btn" aria-label="Increase shipping quantity">+</button>
+            </div>
+          </div>
+        </div>
+
         <label>Shipping Region *</label>
         <select id="shippingZone">
-          <option value="kingston_portmore">Kingston & St. Andrew / Portmore (JMD $800)</option>
-          <option value="jamaica_parish">Other Jamaica Parish - Knutsford / Courier (JMD $1,500)</option>
-          <option value="international">International / Florida / USA / UK / Canada (JMD $5,500)</option>
+          <option value="kingston">Kingston (1,000 JMD)</option>
+          <option value="portmore_spanish_town">Portmore &amp; Spanish Town (2,000 JMD)</option>
+          <option value="jamaica_parish">Other Jamaica Parish - Knutsford / Courier</option>
+          <option value="international">Worldwide / Florida / USA / UK / Canada</option>
         </select>
 
         <!-- Jamaica Parishes Selector -->
         <div id="parishSelectGroup">
           <label>Select Parish in Jamaica *</label>
           <select id="jamaicaParish">
-            <option value="Kingston">Kingston</option>
-            <option value="St. Andrew">St. Andrew</option>
-            <option value="St. Catherine (Portmore / Spanish Town)">St. Catherine (Portmore / Spanish Town)</option>
+            <option value="Kingston">Kingston (1,000 JMD)</option>
+            <option value="St. Andrew">St. Andrew (1,000 JMD)</option>
+            <option value="St. Catherine (Portmore / Spanish Town)">St. Catherine - Portmore / Spanish Town (2,000 JMD)</option>
             <option value="Clarendon">Clarendon</option>
             <option value="Manchester">Manchester</option>
             <option value="St. Elizabeth">St. Elizabeth</option>
@@ -1946,17 +2861,23 @@
 
         <!-- International Country Field -->
         <div id="internationalCountryGroup" class="hidden">
-          <label>Country & State / Province *</label>
+          <label>Country &amp; State / Province *</label>
           <input type="text" id="intlCountry" placeholder="e.g., Florida, USA or London, UK" />
+        </div>
+
+        <!-- Live Jamaica vs Worldwide Shipping Rate Preview -->
+        <div id="shippingRateBreakdown" class="shipping-breakdown-box">
+          <div class="shipping-breakdown-title"><i class="fa-solid fa-calculator"></i> Live Shipping Rates (Shown in USD)</div>
+          <div id="shippingBreakdownLines"></div>
         </div>
 
         <label>Street Address / Knutsford Branch *</label>
         <textarea id="custAddress" rows="2" placeholder="Enter full street address, apartment, or Knutsford Express pickup location..." required></textarea>
 
         <div class="order-summary-totals">
-          <div class="summary-line"><span>Subtotal</span><span id="bagSubtotal">JMD $0</span></div>
-          <div class="summary-line"><span>Shipping</span><span id="bagShipping">JMD $800</span></div>
-          <div class="summary-line total"><span>Total</span><span id="bagGrandTotal">JMD $0</span></div>
+          <div class="summary-line"><span>Subtotal</span><span id="bagSubtotal">$0.00</span></div>
+          <div class="summary-line"><span>Shipping (<span id="bagShippingLabel">1 item</span>)</span><span id="bagShipping">$0.00</span></div>
+          <div class="summary-line total"><span>Total</span><span id="bagGrandTotal">$0.00</span></div>
         </div>
 
         <p class="no-refund-checkout-note">
@@ -2026,10 +2947,10 @@
   </div>
 
   <!-- Floating WhatsApp Contact Button (Pink & Black Theme — 876-559-7994) -->
-  <a href="https://wa.me/18765597994?text=Hello%20Godesstone%20Skincare!%20I%20have%20a%20question%20about%20your%20products." 
-     class="whatsapp-float" 
-     target="_blank" 
-     rel="noopener" 
+  <a href="https://wa.me/18765597994?text=Hello%20Godesstone%20Skincare!%20I%20have%20a%20question%20about%20your%20products."
+     class="whatsapp-float"
+     target="_blank"
+     rel="noopener"
      aria-label="Chat with Godesstone Skincare on WhatsApp">
     <i class="fa-brands fa-whatsapp"></i>
     <span class="whatsapp-tooltip">Chat with Us</span>
@@ -2040,7 +2961,7 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <img src="logo.png" alt="Godesstone Skincare Logo" class="footer-logo" onerror="this.src='images/logo.png'" />
-        <p>GLOW LIKE A GODDESS • Skin Brightening & Body Care.<br>Kingston | Portmore | Florida • Jamaica & International Shipping.</p>
+        <p>GLOW LIKE A GODDESS • Skin Brightening &amp; Body Care.<br>Kingston | Portmore | Florida • Jamaica &amp; International Shipping.</p>
       </div>
 
       <div class="footer-links">
@@ -2048,9 +2969,11 @@
         <ul>
           <li><a href="#essentials">Our Most Loved Essentials</a></li>
           <li><a href="#bundles">Product Bundles</a></li>
+          <li><a href="#bundle-options">Bundle Sets</a></li>
           <li><a href="#collection">Shop All Bestsellers</a></li>
-          <li><a href="#results">Before & After Results</a></li>
-          <li><a href="#locations">Kingston & Portmore Locations</a></li>
+          <li><a href="#before-after">Before &amp; After Results</a></li>
+          <li><a href="#videos">Video Showcase</a></li>
+          <li><a href="#locations">Kingston &amp; Portmore Locations</a></li>
           <li><span>Policy: Strictly NO REFUND</span></li>
         </ul>
       </div>
@@ -2058,6 +2981,7 @@
       <div class="footer-connect">
         <h4>Connect With Us</h4>
         <p>WhatsApp: <a href="https://wa.me/18765597994" target="_blank" rel="noopener">876-559-7994</a></p>
+        <p>Florida: <a href="tel:+15618887638">1 (561) 888-7638</a></p>
         <div class="footer-social-icons">
           <a href="https://instagram.com/goddesstone_skincare" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
           <a href="https://tiktok.com/@goddesstone_skincare" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
@@ -2098,7 +3022,6 @@
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-    // Your web app's Firebase configuration
     const firebaseConfig = {
       apiKey: "AIzaSyCWYpe4naCEuIDbi0oEXbTbunFcwaHV_UY",
       authDomain: "godesstone-skincare.firebaseapp.com",
@@ -2109,28 +3032,88 @@
       measurementId: "G-5L9EMVHC4L"
     };
 
-    // Cloudinary configuration (unsigned upload preset from Cloudinary Dashboard)
     const CLOUDINARY_CLOUD_NAME = "ygk0dsch";
     const CLOUDINARY_UPLOAD_PRESET = "godesstone_products";
 
-    // Initialize Firebase services
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const auth = getAuth(app);
 
     const OWNER_WHATSAPP = "18765597994";
     const FALLBACK_ADMIN_PASSCODE = "4047";
+    const JMD_TO_USD_RATE = 155;
+    const KINGSTON_JMD_BASE = 1000;
+    const PORTMORE_SPANISH_TOWN_JMD_BASE = 2000;
+    const OTHER_JAMAICA_USD_BASE = 10;
+    const WORLDWIDE_USD_BASE = 35;
+
     const STORAGE_KEYS = {
       CART: "goddess_tone_cart_v1",
       WISHLIST: "goddess_tone_wishlist_v1"
     };
 
+    const DEFAULT_BUNDLES = [
+      {
+        id: "default-bundle-1",
+        tag: "Bundle 01",
+        name: "Starter Glow Bundle",
+        price: 45,
+        description: "Essential brightening starter set for face and body radiance.",
+        items: ["Small face cream", "Med body cream", "Small spot corrector", "Soap"],
+        image: "img3.jpg",
+        isFirestore: false
+      },
+      {
+        id: "default-bundle-2",
+        tag: "Bundle 02",
+        name: "Radiance Oil Bundle",
+        price: 55,
+        description: "Adds nourishing body oil for extra moisture and luminous shine.",
+        items: ["Small face cream", "Med body cream", "Small spot corrector", "Body oil", "Soap"],
+        image: "img3.jpg",
+        isFirestore: false
+      },
+      {
+        id: "default-bundle-3",
+        tag: "Bundle 03",
+        name: "Complete Glow Bundle",
+        price: 70,
+        description: "Full-size upgrade for consistent daily brightening and spot care.",
+        items: ["Med face cream", "Large body cream", "Medium spot corrector", "Body oil", "Soap"],
+        image: "img3.jpg",
+        isFirestore: false
+      },
+      {
+        id: "default-bundle-4",
+        tag: "Bundle 04",
+        name: "Deluxe Large Bundle",
+        price: 90,
+        description: "Generous large sizes crafted for long-lasting glow routines.",
+        items: ["Large face cream", "Large Body cream", "Large spot corrector", "Large soap", "Body oil"],
+        image: "img3.jpg",
+        isFirestore: false
+      },
+      {
+        id: "default-bundle-5",
+        tag: "Bundle 05",
+        name: "Ultimate XL Bundle",
+        price: 115,
+        description: "Our maximum-value bundle featuring extra-large care and 1b Raw African soap.",
+        items: ["Large Face cream", "Xtra Large body cream", "Large spot corrector", "Body oil", "1b Raw African soap"],
+        image: "img3.jpg",
+        isFirestore: false
+      }
+    ];
+
     let products = [];
+    let customBundles = [];
     let cart = JSON.parse(localStorage.getItem(STORAGE_KEYS.CART)) || [];
     let wishlist = JSON.parse(localStorage.getItem(STORAGE_KEYS.WISHLIST)) || [];
     let searchQuery = "";
     let toastTimeout = null;
     let isRegisterMode = false;
+    let shippingQty = 1;
+    let shippingQtyManual = false;
 
     function escapeHTML(str) {
       return String(str)
@@ -2141,14 +3124,37 @@
         .replace(/'/g, "&#039;");
     }
 
-    function formatJMD(amount) {
-      return `JMD $${Number(amount).toLocaleString()}`;
+    function sanitizeURL(url, fallback = "logo.png") {
+      const cleaned = String(url || "").trim();
+      if (!cleaned) return fallback;
+      if (
+        cleaned.startsWith("https://") ||
+        cleaned.startsWith("http://") ||
+        cleaned.startsWith("data:image/") ||
+        cleaned.startsWith("blob:")
+      ) {
+        return cleaned;
+      }
+      if (/^[a-zA-Z0-9._/-]+$/.test(cleaned) && !cleaned.startsWith("//")) {
+        return cleaned;
+      }
+      return fallback;
+    }
+
+    function formatUSD(amount) {
+      const num = Number(amount);
+      if (Number.isNaN(num)) return "$0.00";
+      return `$${num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function jmdToUSD(jmdAmount) {
+      return Math.round((Number(jmdAmount) / JMD_TO_USD_RATE) * 100) / 100;
     }
 
     function getEffectivePrice(product) {
       const discount = Number(product.discount) || 0;
       if (discount <= 0) return Number(product.price);
-      return Math.round(Number(product.price) * (1 - discount / 100));
+      return Math.round(Number(product.price) * (1 - discount / 100) * 100) / 100;
     }
 
     function saveCart() {
@@ -2166,9 +3172,38 @@
       }, 2400);
     }
 
-    /* ==========================================================================
-       CLOUDINARY IMAGE UPLOAD HELPER
-       ========================================================================== */
+    /* Instant Jump to Bundles (No Smooth Scroll) */
+    function revealAndJumpToBundles() {
+      const bundleSection = document.getElementById("bundle-options");
+      if (!bundleSection) return;
+      bundleSection.classList.remove("hidden");
+      const headerHeight = document.querySelector(".site-header")?.offsetHeight || 76;
+      const targetY = Math.max(0, bundleSection.getBoundingClientRect().top + window.scrollY - headerHeight - 10);
+      window.scrollTo({ top: targetY, behavior: "instant" });
+    }
+
+    /* Before & After Clean Lightbox Controls */
+    function openBeforeAfterLightbox(src, title, caption) {
+      const modal = document.getElementById("beforeAfterLightbox");
+      const img = document.getElementById("lightboxImage");
+      const titleEl = document.getElementById("lightboxTitle");
+      const captionEl = document.getElementById("lightboxCaption");
+      if (!modal || !img) return;
+
+      img.src = sanitizeURL(src, "image1.jpg");
+      img.alt = title || "Before and After Skin Result";
+      if (titleEl) titleEl.textContent = title || "Before & After Result";
+      if (captionEl) captionEl.textContent = caption || "";
+      modal.classList.remove("hidden");
+    }
+
+    function closeBeforeAfterLightbox() {
+      const modal = document.getElementById("beforeAfterLightbox");
+      if (modal) {
+        modal.classList.add("hidden");
+      }
+    }
+
     async function uploadImageToCloudinary(file) {
       if (
         !CLOUDINARY_CLOUD_NAME ||
@@ -2199,10 +3234,6 @@
       return data.secure_url;
     }
 
-    /* ==========================================================================
-       REAL-TIME FIRESTORE PRODUCTS LISTENER
-       Updates BOTH Bestsellers AND Our Most Loved Essentials whenever uploaded
-       ========================================================================== */
     function initFirestoreProductsListener() {
       const productsRef = collection(db, "products");
       const q = query(productsRef, orderBy("createdAt", "desc"));
@@ -2230,6 +3261,104 @@
           renderAdminProductList();
         }
       );
+
+      const bundlesRef = collection(db, "bundles");
+      const bq = query(bundlesRef, orderBy("createdAt", "desc"));
+
+      onSnapshot(
+        bq,
+        (snapshot) => {
+          if (!snapshot.empty) {
+            customBundles = snapshot.docs.map((docSnap) => ({
+              id: docSnap.id,
+              isFirestore: true,
+              ...docSnap.data()
+            }));
+          } else {
+            customBundles = [];
+          }
+          renderBundleOptionsGrid();
+          renderAdminBundleList();
+        },
+        (err) => {
+          console.warn("Firestore bundles listener fallback:", err.message);
+          renderBundleOptionsGrid();
+          renderAdminBundleList();
+        }
+      );
+    }
+
+    function getAllBundles() {
+      return [...DEFAULT_BUNDLES, ...customBundles];
+    }
+
+    function renderBundleOptionsGrid() {
+      const grid = document.getElementById("bundleOptionsGrid");
+      if (!grid) return;
+
+      const allBundles = getAllBundles();
+      grid.innerHTML = allBundles
+        .map((bundle) => {
+          const itemsArr = Array.isArray(bundle.items)
+            ? bundle.items
+            : String(bundle.items || "")
+                .split(/[\n,]/)
+                .map((s) => s.trim())
+                .filter(Boolean);
+
+          const safeImg = sanitizeURL(bundle.image, "img3.jpg");
+
+          return `
+            <article class="bundle-option-card">
+              <div>
+                <div class="bundle-card-img-wrap">
+                  <img src="${escapeHTML(safeImg)}" alt="${escapeHTML(bundle.name)}" loading="lazy" onerror="this.src='logo.png'" />
+                </div>
+                <span class="bundle-option-tag">${escapeHTML(bundle.tag || "BUNDLE SET")}</span>
+                <h3 class="bundle-option-title">${escapeHTML(bundle.name)}</h3>
+                <div class="bundle-option-price-row">
+                  <span class="price-current">${formatUSD(bundle.price)}</span>
+                </div>
+                ${bundle.description ? `<p class="bundle-option-desc">${escapeHTML(bundle.description)}</p>` : ""}
+                <ul class="bundle-option-list">
+                  ${itemsArr.map((item) => `<li><i class="fa-solid fa-sparkles"></i> ${escapeHTML(item)}</li>`).join("")}
+                </ul>
+              </div>
+              <a href="#cartDrawer" class="bundle-option-link" data-bundle-id="${escapeHTML(bundle.id)}">Add to Bag</a>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function addBundleToBagAndCheckout(bundleId) {
+      const bundle = getAllBundles().find((b) => b.id === bundleId);
+      if (!bundle) return;
+
+      const existing = cart.find((item) => item.id === bundle.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: bundle.id,
+          name: `${bundle.name} (Bundle)`,
+          price: Number(bundle.price) || 0,
+          image: sanitizeURL(bundle.image, "img3.jpg"),
+          qty: 1
+        });
+      }
+
+      saveCart();
+      updateCartUI();
+
+      const badge = document.getElementById("cartCountBadge");
+      badge.classList.remove("pulse");
+      void badge.offsetWidth;
+      badge.classList.add("pulse");
+      setTimeout(() => badge.classList.remove("pulse"), 300);
+
+      showToast(`Added "${bundle.name}" to your bag`);
+      openDrawer("cartDrawer", "cartOverlay");
     }
 
     async function toggleWishlist(productId) {
@@ -2272,7 +3401,7 @@
         const emptyMsg = products.length === 0
           ? "No products published yet. Open Menu -> Store Owner Admin Panel to add your first product."
           : "No products matched your search. Try another keyword!";
-        grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--diamond-muted); padding: 40px 0;">${emptyMsg}</p>`;
+        grid.innerHTML = `<p style="flex: 0 0 100%; text-align: center; color: var(--diamond-muted); padding: 40px 0;">${emptyMsg}</p>`;
         return;
       }
 
@@ -2284,39 +3413,41 @@
           const count = typeof product.likes === "number" ? product.likes : 25;
           const rating = product.rating || "4.9";
           const reviews = product.reviews || 128;
+          const safeImg = sanitizeURL(product.image, "logo.png");
 
           return `
             <article class="editorial-product-card">
-              <div class="editorial-img-tile">
-                ${hasDiscount ? `<span class="discount-badge">-${escapeHTML(product.discount)}% OFF</span>` : ""}
-                <button class="wishlist-heart-btn ${isLiked ? "liked" : ""}" data-like-id="${escapeHTML(product.id)}" aria-label="Like Product">
-                  <i class="${isLiked ? "fa-solid" : "fa-regular"} fa-heart"></i>
-                  <span>${count}</span>
-                </button>
-                <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy" onerror="this.src='logo.png'" />
-                <button class="tile-quick-add" data-add-id="${escapeHTML(product.id)}">
-                  <i class="fa-solid fa-bag-shopping"></i> Add to Bag
-                </button>
-              </div>
-              <div class="editorial-meta">
-                <h3 class="editorial-title">${escapeHTML(product.name)}</h3>
-                <div class="editorial-price-row">
-                  <span class="price-current">${formatJMD(finalPrice)}</span>
-                  ${hasDiscount ? `<span class="price-original">${formatJMD(product.price)}</span>` : ""}
+              <div>
+                <div class="editorial-img-tile">
+                  ${hasDiscount ? `<span class="discount-badge">-${escapeHTML(product.discount)}% OFF</span>` : ""}
+                  <button class="wishlist-heart-btn ${isLiked ? "liked" : ""}" data-like-id="${escapeHTML(product.id)}" aria-label="Like Product">
+                    <i class="${isLiked ? "fa-solid" : "fa-regular"} fa-heart"></i>
+                    <span>${count}</span>
+                  </button>
+                  <img src="${escapeHTML(safeImg)}" alt="${escapeHTML(product.name)}" loading="lazy" onerror="this.src='logo.png'" />
                 </div>
-                <div class="editorial-rating">
-                  <span class="stars">★★★★★</span>
-                  <span>${escapeHTML(rating)} (${escapeHTML(reviews)})</span>
+                <div class="editorial-meta">
+                  <h3 class="editorial-title">${escapeHTML(product.name)}</h3>
+                  <div class="editorial-price-row">
+                    <span class="price-current">${formatUSD(finalPrice)}</span>
+                    ${hasDiscount ? `<span class="price-original">${formatUSD(product.price)}</span>` : ""}
+                  </div>
+                  <div class="editorial-rating">
+                    <span class="stars">★★★★★</span>
+                    <span>${escapeHTML(rating)} (${escapeHTML(reviews)})</span>
+                  </div>
+                  <p class="editorial-short-desc">${escapeHTML(product.description)}</p>
                 </div>
-                <p class="editorial-short-desc">${escapeHTML(product.description)}</p>
               </div>
+              <button class="tile-quick-add" data-add-id="${escapeHTML(product.id)}">
+                ADD TO BAG
+              </button>
             </article>
           `;
         })
         .join("");
     }
 
-    /* Image-Only Running Marquee for Our Most Loved Essentials */
     function renderEssentialsCarousel() {
       const track = document.getElementById("essentialsMovingTrack");
       if (!track) return;
@@ -2329,9 +3460,10 @@
       const sliderItems = [...products, ...products];
       track.innerHTML = sliderItems
         .map((product) => {
+          const safeImg = sanitizeURL(product.image, "logo.png");
           return `
             <div class="essential-motion-card" data-add-id="${escapeHTML(product.id)}" title="${escapeHTML(product.name)}">
-              <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy" onerror="this.src='logo.png'" />
+              <img src="${escapeHTML(safeImg)}" alt="${escapeHTML(product.name)}" loading="lazy" onerror="this.src='logo.png'" />
             </div>
           `;
         })
@@ -2350,7 +3482,7 @@
           id: product.id,
           name: product.name,
           price: getEffectivePrice(product),
-          image: product.image,
+          image: sanitizeURL(product.image, "logo.png"),
           qty: 1
         });
       }
@@ -2379,11 +3511,63 @@
       updateCartUI();
     }
 
-    function getShippingFee() {
+    function getActiveShippingQty() {
+      const totalCartQty = Math.max(1, cart.reduce((sum, item) => sum + item.qty, 0));
+      if (!shippingQtyManual) {
+        shippingQty = totalCartQty;
+      } else {
+        shippingQty = Math.max(1, Number(shippingQty) || 1);
+      }
+      return shippingQty;
+    }
+
+    function calculateShippingUSDForCategory(category, qty) {
+      const units = Math.max(1, Number(qty) || 1);
+      if (category === "kingston") {
+        return Math.round(jmdToUSD(KINGSTON_JMD_BASE) * units * 100) / 100;
+      }
+      if (category === "portmore_spanish_town") {
+        return Math.round(jmdToUSD(PORTMORE_SPANISH_TOWN_JMD_BASE) * units * 100) / 100;
+      }
+      if (category === "jamaica_parish") {
+        return Math.round(OTHER_JAMAICA_USD_BASE * units * 100) / 100;
+      }
+      return Math.round(WORLDWIDE_USD_BASE * units * 100) / 100;
+    }
+
+    function getSelectedShippingCategory() {
       const zone = document.getElementById("shippingZone").value;
-      if (zone === "kingston_portmore") return 800;
-      if (zone === "jamaica_parish") return 1500;
-      return 5500;
+      if (zone === "international") return "international";
+      if (zone === "jamaica_parish") return "jamaica_parish";
+
+      const parish = document.getElementById("jamaicaParish").value;
+      if (parish === "St. Catherine (Portmore / Spanish Town)" || zone === "portmore_spanish_town") {
+        return "portmore_spanish_town";
+      }
+      return "kingston";
+    }
+
+    function getShippingFee() {
+      const qty = getActiveShippingQty();
+      const category = getSelectedShippingCategory();
+      return calculateShippingUSDForCategory(category, qty);
+    }
+
+    function renderShippingBreakdown(qty) {
+      const breakdownEl = document.getElementById("shippingBreakdownLines");
+      if (!breakdownEl) return;
+
+      const kingstonUSD = calculateShippingUSDForCategory("kingston", qty);
+      const portmoreSpanTownUSD = calculateShippingUSDForCategory("portmore_spanish_town", qty);
+      const otherJamaicaUSD = calculateShippingUSDForCategory("jamaica_parish", qty);
+      const worldwideUSD = calculateShippingUSDForCategory("international", qty);
+
+      breakdownEl.innerHTML = `
+        <div class="shipping-breakdown-line"><span>Kingston (${qty} ${qty === 1 ? "item" : "items"})</span><strong>${formatUSD(kingstonUSD)}</strong></div>
+        <div class="shipping-breakdown-line"><span>Portmore &amp; Spanish Town (${qty} ${qty === 1 ? "item" : "items"})</span><strong>${formatUSD(portmoreSpanTownUSD)}</strong></div>
+        <div class="shipping-breakdown-line"><span>Other Jamaica Parishes (${qty} ${qty === 1 ? "item" : "items"})</span><strong>${formatUSD(otherJamaicaUSD)}</strong></div>
+        <div class="shipping-breakdown-line"><span>Worldwide Shipping (${qty} ${qty === 1 ? "item" : "items"})</span><strong>${formatUSD(worldwideUSD)}</strong></div>
+      `;
     }
 
     function updateCartUI() {
@@ -2395,6 +3579,8 @@
       badge.textContent = totalItems;
 
       if (cart.length === 0) {
+        shippingQty = 1;
+        shippingQtyManual = false;
         container.innerHTML = `<p style="text-align:center; color: var(--diamond-muted); padding: 36px 0;">Your Goddess Bag is currently empty.</p>`;
         checkoutBox.classList.add("hidden");
         return;
@@ -2406,10 +3592,10 @@
         .map(
           (item) => `
           <div class="cart-item">
-            <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" onerror="this.src='logo.png'" />
+            <img src="${escapeHTML(sanitizeURL(item.image, "logo.png"))}" alt="${escapeHTML(item.name)}" onerror="this.src='logo.png'" />
             <div class="cart-item-details">
               <div class="cart-item-title">${escapeHTML(item.name)}</div>
-              <div class="cart-item-price">${formatJMD(item.price * item.qty)}</div>
+              <div class="cart-item-price">${formatUSD(item.price * item.qty)}</div>
               <div class="qty-controls">
                 <button class="qty-btn" data-qty-id="${escapeHTML(item.id)}" data-delta="-1">-</button>
                 <span>${item.qty}</span>
@@ -2421,18 +3607,31 @@
         )
         .join("");
 
+      const activeShipQty = getActiveShippingQty();
+      const shipQtyInput = document.getElementById("shippingQtyInput");
+      const shipQtyHint = document.getElementById("shippingQtyHint");
+      if (shipQtyInput) {
+        shipQtyInput.value = activeShipQty;
+      }
+      if (shipQtyHint) {
+        shipQtyHint.textContent = `Bag has ${totalItems} ${totalItems === 1 ? "item" : "items"} • Shipping ${activeShipQty} ${activeShipQty === 1 ? "unit" : "units"}`;
+      }
+
+      renderShippingBreakdown(activeShipQty);
+
       const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
       const shipping = getShippingFee();
       const grandTotal = subtotal + shipping;
 
-      document.getElementById("bagSubtotal").textContent = formatJMD(subtotal);
-      document.getElementById("bagShipping").textContent = formatJMD(shipping);
-      document.getElementById("bagGrandTotal").textContent = formatJMD(grandTotal);
+      document.getElementById("bagSubtotal").textContent = formatUSD(subtotal);
+      document.getElementById("bagShippingLabel").textContent = `${activeShipQty} ${activeShipQty === 1 ? "item" : "items"}`;
+      document.getElementById("bagShipping").textContent = formatUSD(shipping);
+      document.getElementById("bagGrandTotal").textContent = formatUSD(grandTotal);
     }
 
     function buildWhatsAppOrderURL(orderDetails) {
       const itemsLines = orderDetails.items
-        .map((item) => `• ${item.qty}x ${item.name} — ${formatJMD(item.price * item.qty)}`)
+        .map((item) => `• ${item.qty}x ${item.name} — ${formatUSD(item.price * item.qty)}`)
         .join("\n");
 
       const message =
@@ -2443,13 +3642,14 @@
         `*Customer:* ${orderDetails.customerName}\n` +
         `*Phone:* ${orderDetails.customerPhone}\n` +
         `*Destination:* ${orderDetails.destination}\n` +
+        `*Shipping Qty:* ${orderDetails.shippingQty}\n` +
         `*Delivery Address:* ${orderDetails.address}\n` +
         `----------------------------------\n` +
         `*ITEMS ORDERED:*\n${itemsLines}\n` +
         `----------------------------------\n` +
-        `*Subtotal:* ${formatJMD(orderDetails.subtotal)}\n` +
-        `*Shipping:* ${formatJMD(orderDetails.shipping)}\n` +
-        `*TOTAL PAID:* ${formatJMD(orderDetails.total)}\n` +
+        `*Subtotal:* ${formatUSD(orderDetails.subtotal)}\n` +
+        `*Shipping:* ${formatUSD(orderDetails.shipping)}\n` +
+        `*TOTAL PAID:* ${formatUSD(orderDetails.total)}\n` +
         `----------------------------------\n` +
         `Please confirm dispatch of my Godesstone Skincare order! ✨`;
 
@@ -2481,6 +3681,7 @@
       }
 
       const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const activeShipQty = getActiveShippingQty();
       const shipping = getShippingFee();
       const total = subtotal + shipping;
       const orderId = "GT-" + Math.floor(100000 + Math.random() * 900000);
@@ -2490,6 +3691,7 @@
         customerName: custName,
         customerPhone: custPhone,
         destination,
+        shippingQty: activeShipQty,
         address: custAddress,
         items: [...cart],
         subtotal,
@@ -2503,11 +3705,12 @@
       modalBody.innerHTML = `
         <div style="text-align:center; padding: 10px 0;">
           <p style="font-size:0.85rem; color: var(--diamond-muted); margin-bottom:6px;">Merchant: <strong>Godesstone Skincare</strong></p>
-          <h3 style="font-size:1.5rem; color:#fff; margin-bottom:14px;">${formatJMD(total)}</h3>
+          <h3 style="font-size:1.5rem; color:#fff; margin-bottom:14px;">${formatUSD(total)}</h3>
           <div style="background: var(--bg-obsidian); padding:12px; border-radius:10px; border:1px solid var(--border-subtle); text-align:left; font-size:0.82rem; margin-bottom:16px;">
             <div><strong>Order Ref:</strong> ${orderId}</div>
             <div><strong>Customer:</strong> ${escapeHTML(custName)}</div>
             <div><strong>Ship To:</strong> ${escapeHTML(destination)}</div>
+            <div><strong>Shipping Qty:</strong> ${activeShipQty}</div>
           </div>
           <button id="confirmWipaySuccessBtn" class="btn-wipay full-width">
             <i class="fa-solid fa-lock"></i> Complete WiPay Card Payment
@@ -2535,15 +3738,17 @@
             <div style="font-size:2.6rem; color:#25d366; margin-bottom:10px;"><i class="fa-solid fa-circle-check"></i></div>
             <h3 style="color:#fff; margin-bottom:8px;">WiPay Payment Successful!</h3>
             <p style="font-size:0.86rem; color: var(--diamond-muted); margin-bottom:18px;">
-              Redirecting you to WhatsApp with your pre-filled order receipt. Just tap <strong>Send</strong> so we can pack & ship your order immediately!
+              Redirecting you to WhatsApp with your pre-filled order receipt. Just tap <strong>Send</strong> so we can pack &amp; ship your order immediately!
             </p>
-            <a href="${whatsappRedirectUrl}" target="_blank" rel="noopener" class="btn-magenta full-width" style="background:#25d366; box-shadow:none;">
-              <i class="fa-brands fa-whatsapp"></i> Open WhatsApp & Send Order Now
+            <a href="${escapeHTML(whatsappRedirectUrl)}" target="_blank" rel="noopener" class="btn-magenta full-width" style="background:#25d366; box-shadow:none;">
+              <i class="fa-brands fa-whatsapp"></i> Open WhatsApp &amp; Send Order Now
             </a>
           </div>
         `;
 
         cart = [];
+        shippingQty = 1;
+        shippingQtyManual = false;
         saveCart();
         updateCartUI();
         closeAllDrawers();
@@ -2554,9 +3759,6 @@
       });
     }
 
-    /* ==========================================================================
-       FIREBASE ADMIN PASSCODE VERIFICATION & CLOUDINARY PRODUCT UPLOAD
-       ========================================================================== */
     async function verifyAdminPasscodeWithFirestore() {
       const enteredPasscode = document.getElementById("adminPasscodeInput").value.trim();
       const statusEl = document.getElementById("adminPasscodeStatus");
@@ -2615,12 +3817,36 @@
         .map(
           (p) => `
           <div class="admin-item-row">
-            <span><strong>${escapeHTML(p.name)}</strong> (${formatJMD(getEffectivePrice(p))})</span>
+            <span><strong>${escapeHTML(p.name)}</strong> (${formatUSD(getEffectivePrice(p))})</span>
             ${
               p.isFirestore
                 ? `<button class="delete-prod-btn" data-delete-id="${escapeHTML(p.id)}">Remove</button>`
                 : `<span style="font-size:0.72rem; color:var(--diamond-muted);">Default</span>`
             }
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderAdminBundleList() {
+      const list = document.getElementById("adminBundlesList");
+      const count = document.getElementById("adminBundleCount");
+      if (!list || !count) return;
+
+      count.textContent = customBundles.length;
+
+      if (customBundles.length === 0) {
+        list.innerHTML = `<p style="font-size:0.78rem; color:var(--diamond-muted); padding:6px 0;">No custom bundles added yet.</p>`;
+        return;
+      }
+
+      list.innerHTML = customBundles
+        .map(
+          (b) => `
+          <div class="admin-item-row">
+            <span><strong>${escapeHTML(b.name)}</strong> (${formatUSD(b.price)})</span>
+            <button class="delete-prod-btn" data-delete-bundle-id="${escapeHTML(b.id)}">Remove</button>
           </div>
         `
         )
@@ -2633,6 +3859,15 @@
         showToast("Product removed from Firebase");
       } catch (err) {
         alert("Failed to remove product: " + err.message);
+      }
+    }
+
+    async function deleteBundleFromFirestore(id) {
+      try {
+        await deleteDoc(doc(db, "bundles", id));
+        showToast("Bundle removed from Firebase");
+      } catch (err) {
+        alert("Failed to remove bundle: " + err.message);
       }
     }
 
@@ -2658,7 +3893,7 @@
       publishBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Uploading to Cloudinary...`;
 
       try {
-        let imageUrl = pathInput || "logo.png";
+        let imageUrl = sanitizeURL(pathInput || "logo.png", "logo.png");
 
         if (file) {
           imageUrl = await uploadImageToCloudinary(file);
@@ -2701,9 +3936,72 @@
       }
     }
 
-    /* ==========================================================================
-       FIREBASE CUSTOMER AUTHENTICATION (EMAIL & PASSWORD + FIRESTORE PROFILE)
-       ========================================================================== */
+    async function handleAdminAddBundle(e) {
+      e.preventDefault();
+
+      const publishBtn = document.getElementById("publishBundleBtn");
+      const name = document.getElementById("bundleName").value.trim();
+      const price = Number(document.getElementById("bundlePrice").value);
+      const tag = document.getElementById("bundleTag").value.trim() || "BUNDLE SET";
+      const rawItems = document.getElementById("bundleItems").value;
+      const description = document.getElementById("bundleDesc").value.trim();
+      const fileInput = document.getElementById("bundleImageFile");
+      const pathInput = document.getElementById("bundleImagePath").value.trim();
+
+      const items = String(rawItems || "")
+        .split(/[\n,]/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      if (!name || Number.isNaN(price) || price <= 0 || items.length === 0) {
+        alert("Please enter a valid Bundle Name, USD Price, and at least one Bundle Item.");
+        return;
+      }
+
+      publishBtn.disabled = true;
+      publishBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Publishing Bundle...`;
+
+      try {
+        let imageUrl = sanitizeURL(pathInput || "img3.jpg", "img3.jpg");
+        const file = fileInput.files && fileInput.files[0];
+
+        if (file) {
+          imageUrl = await uploadImageToCloudinary(file);
+        }
+
+        const newBundleData = {
+          name,
+          price,
+          tag,
+          items,
+          description,
+          image: imageUrl,
+          createdAt: serverTimestamp()
+        };
+
+        const docRef = await addDoc(collection(db, "bundles"), newBundleData);
+
+        if (!customBundles.some((b) => b.id === docRef.id)) {
+          customBundles.unshift({
+            id: docRef.id,
+            isFirestore: true,
+            ...newBundleData
+          });
+          renderBundleOptionsGrid();
+          renderAdminBundleList();
+        }
+
+        e.target.reset();
+        showToast(`"${name}" added to Bundle Sets!`);
+      } catch (err) {
+        console.error("Bundle publish error:", err);
+        alert("Error publishing bundle: " + err.message);
+      } finally {
+        publishBtn.disabled = false;
+        publishBtn.innerHTML = `<i class="fa-solid fa-box-open"></i> Publish Bundle Set`;
+      }
+    }
+
     function setCustomerAuthMode(registerMode) {
       isRegisterMode = registerMode;
       document.getElementById("tabSignInBtn").classList.toggle("active", !registerMode);
@@ -2821,14 +4119,59 @@
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("currentYear").textContent = new Date().getFullYear();
 
+      // Ensure advertising videos have sound enabled
+      ["promoVideo1", "promoVideo2"].forEach((vidId) => {
+        const vid = document.getElementById(vidId);
+        if (vid) {
+          vid.muted = false;
+          vid.volume = 1.0;
+        }
+      });
+
+      renderBundleOptionsGrid();
       renderProducts();
       renderEssentialsCarousel();
       updateCartUI();
       renderAdminProductList();
+      renderAdminBundleList();
       initFirestoreProductsListener();
       initCustomerAuthListener();
 
+      /* Jump straight to Bundles when clicking Explore Products or Shop Bundles */
+      document.getElementById("exploreProductsBtn").addEventListener("click", (e) => {
+        e.preventDefault();
+        revealAndJumpToBundles();
+      });
+
+      document.querySelectorAll('a[href="#bundle-options"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          closeAllDrawers();
+          revealAndJumpToBundles();
+        });
+      });
+
+      /* Open & Close Before & After Lightbox */
       document.body.addEventListener("click", (e) => {
+        const lightboxTrigger = e.target.closest("[data-lightbox-src]");
+        if (lightboxTrigger) {
+          const imgEl = lightboxTrigger.querySelector("img");
+          const resolvedSrc = lightboxTrigger.dataset.lightboxSrc || imgEl?.currentSrc || imgEl?.src || "image1.jpg";
+          openBeforeAfterLightbox(
+            resolvedSrc,
+            lightboxTrigger.dataset.lightboxTitle || imgEl?.alt || "Before & After Result",
+            lightboxTrigger.dataset.lightboxCaption || ""
+          );
+          return;
+        }
+
+        const bundleBtn = e.target.closest("[data-bundle-id]");
+        if (bundleBtn) {
+          e.preventDefault();
+          addBundleToBagAndCheckout(bundleBtn.dataset.bundleId);
+          return;
+        }
+
         const likeBtn = e.target.closest("[data-like-id]");
         if (likeBtn) {
           e.stopPropagation();
@@ -2844,13 +4187,33 @@
 
         const qtyBtn = e.target.closest("[data-qty-id]");
         if (qtyBtn) {
+          shippingQtyManual = false;
           updateItemQty(qtyBtn.dataset.qtyId, Number(qtyBtn.dataset.delta));
+          return;
+        }
+
+        const delBundleBtn = e.target.closest("[data-delete-bundle-id]");
+        if (delBundleBtn) {
+          deleteBundleFromFirestore(delBundleBtn.dataset.deleteBundleId);
           return;
         }
 
         const delBtn = e.target.closest("[data-delete-id]");
         if (delBtn) {
           deleteProductFromFirestore(delBtn.dataset.deleteId);
+        }
+      });
+
+      document.getElementById("closeLightboxBtn").addEventListener("click", closeBeforeAfterLightbox);
+      document.getElementById("beforeAfterLightbox").addEventListener("click", (e) => {
+        if (e.target.id === "beforeAfterLightbox") {
+          closeBeforeAfterLightbox();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeBeforeAfterLightbox();
         }
       });
 
@@ -2886,10 +4249,32 @@
 
       document.getElementById("viewAllProductsBtn").addEventListener("click", resetSearch);
 
+      document.getElementById("shipQtyMinusBtn").addEventListener("click", () => {
+        shippingQtyManual = true;
+        shippingQty = Math.max(1, getActiveShippingQty() - 1);
+        updateCartUI();
+      });
+
+      document.getElementById("shipQtyPlusBtn").addEventListener("click", () => {
+        shippingQtyManual = true;
+        shippingQty = Math.max(1, getActiveShippingQty() + 1);
+        updateCartUI();
+      });
+
+      document.getElementById("shippingQtyInput").addEventListener("input", (e) => {
+        shippingQtyManual = true;
+        shippingQty = Math.max(1, parseInt(e.target.value, 10) || 1);
+        updateCartUI();
+      });
+
       document.getElementById("shippingZone").addEventListener("change", (e) => {
         const isIntl = e.target.value === "international";
         document.getElementById("parishSelectGroup").classList.toggle("hidden", isIntl);
         document.getElementById("internationalCountryGroup").classList.toggle("hidden", !isIntl);
+        updateCartUI();
+      });
+
+      document.getElementById("jamaicaParish").addEventListener("change", () => {
         updateCartUI();
       });
 
@@ -2915,6 +4300,7 @@
       });
 
       document.getElementById("adminProductForm").addEventListener("submit", handleAdminAddProduct);
+      document.getElementById("adminBundleForm").addEventListener("submit", handleAdminAddBundle);
 
       document.getElementById("loginModalBtn").addEventListener("click", () => {
         document.getElementById("customerModal").classList.remove("hidden");
