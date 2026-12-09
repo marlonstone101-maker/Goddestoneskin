@@ -1186,37 +1186,33 @@
     }
 
     /* ==========================================================================
-       SEPARATE VIDEO SECTION — GODESSTONE IN MOTION (SIDE-BY-SIDE MOBILE SCROLL)
+       SEPARATE VIDEO SECTION — GODESSTONE IN MOTION (NEAT FULL-FRAME FIT, NO EXTRA SPACE)
        ========================================================================== */
     .videos-showcase-section {
       background: linear-gradient(180deg, #101015 0%, var(--bg-obsidian) 100%);
       border-top: 1px solid var(--border-subtle);
-      padding: 56px 0;
+      padding: 48px 0;
       overflow: hidden;
     }
 
     .videos-showcase-header {
       text-align: center;
       max-width: 680px;
-      margin: 0 auto 26px;
+      margin: 0 auto 24px;
       padding: 0 18px;
     }
 
     .videos-showcase-header h2 {
       font-family: var(--font-display);
-      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
       color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .videos-showcase-header p {
-      color: var(--diamond-muted);
-      font-size: 0.9rem;
+      margin-bottom: 4px;
     }
 
     .ba-videos-row {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 340px));
+      justify-content: center;
       gap: 20px;
     }
 
@@ -1224,11 +1220,13 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 8px;
+      border-radius: 16px;
+      padding: 0;
       overflow: hidden;
       transition: var(--transition);
     }
@@ -1240,8 +1238,11 @@
 
     .ba-video-box video {
       width: 100%;
+      aspect-ratio: 9 / 16;
       height: auto;
-      border-radius: 10px;
+      max-height: 520px;
+      object-fit: cover;
+      border-radius: 16px;
       display: block;
       background: #000000;
       transform: translateZ(0);
@@ -1250,11 +1251,11 @@
 
     .video-speaker-btn {
       position: absolute;
-      right: 18px;
-      bottom: 18px;
+      right: 14px;
+      bottom: 14px;
       z-index: 4;
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: rgba(7, 7, 9, 0.82);
       border: 1px solid var(--magenta-primary);
@@ -1262,7 +1263,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
+      font-size: 0.86rem;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
       transition: var(--transition);
@@ -1278,11 +1279,12 @@
       .ba-videos-row {
         display: flex;
         flex-direction: row;
+        justify-content: flex-start;
         gap: 12px;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         -webkit-overflow-scrolling: touch;
-        padding-bottom: 12px;
+        padding-bottom: 10px;
         scrollbar-width: thin;
         scrollbar-color: var(--magenta-primary) var(--bg-surface);
       }
@@ -1297,23 +1299,28 @@
       }
 
       .ba-video-box {
-        flex: 0 0 84%;
-        min-width: 265px;
+        flex: 0 0 64%;
+        min-width: 215px;
+        max-width: 260px;
         scroll-snap-align: start;
-        padding: 6px;
-        border-radius: 12px;
+        padding: 0;
+        border-radius: 14px;
       }
 
       .ba-video-box video {
-        border-radius: 8px;
+        aspect-ratio: 9 / 16;
+        height: auto;
+        max-height: 390px;
+        object-fit: cover;
+        border-radius: 14px;
       }
 
       .video-speaker-btn {
-        right: 14px;
-        bottom: 14px;
-        width: 36px;
-        height: 36px;
-        font-size: 0.88rem;
+        right: 10px;
+        bottom: 10px;
+        width: 32px;
+        height: 32px;
+        font-size: 0.78rem;
       }
     }
 
@@ -2750,7 +2757,6 @@
     <div class="videos-showcase-header">
       <span class="section-tag">VIDEO SHOWCASE</span>
       <h2>Godesstone In Motion</h2>
-      <p>Watch video1 and video2 side by side with sound on.</p>
     </div>
 
     <div class="container">
