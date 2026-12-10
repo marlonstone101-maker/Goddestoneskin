@@ -2845,20 +2845,20 @@
     </div>
 
     <div class="container">
-      <!-- 3 Single-Image Before & After Slots (Replace src & data-lightbox-src with your before/after image files) -->
+      <!-- 3 Single-Image Before & After Slots -->
       <div class="crossway-strip ba-three-slot-strip">
         <!-- Slot 1 -->
-        <div class="ba-single-slot" data-lightbox-src="before-after-1.jpg" data-lightbox-title="Before &amp; After Slot 1" data-lightbox-caption="Before and after skin transformation">
+        <div class="ba-single-slot" data-lightbox-src="image2.jpg" data-lightbox-title="Before &amp; After Slot 1" data-lightbox-caption="Before and after skin transformation">
           <img src="image2.jpg" alt="Before and after skin transformation 1" loading="lazy" />
         </div>
 
         <!-- Slot 2 -->
-        <div class="ba-single-slot" data-lightbox-src="before-after-2.jpg" data-lightbox-title="Before &amp; After Slot 2" data-lightbox-caption="Before and after skin transformation">
+        <div class="ba-single-slot" data-lightbox-src="image3.jpg" data-lightbox-title="Before &amp; After Slot 2" data-lightbox-caption="Before and after skin transformation">
           <img src="image3.jpg" alt="Before and after skin transformation 2" loading="lazy" />
         </div>
 
         <!-- Slot 3 -->
-        <div class="ba-single-slot" data-lightbox-src="before-after-3.jpg" data-lightbox-title="Before &amp; After Slot 3" data-lightbox-caption="Before and after skin transformation">
+        <div class="ba-single-slot" data-lightbox-src="image4.jpg" data-lightbox-title="Before &amp; After Slot 3" data-lightbox-caption="Before and after skin transformation">
           <img src="image4.jpg" alt="Before and after skin transformation 3" loading="lazy" />
         </div>
       </div>
@@ -4529,7 +4529,7 @@
         const lightboxTrigger = e.target.closest("[data-lightbox-src]");
         if (lightboxTrigger) {
           const imgEl = lightboxTrigger.querySelector("img");
-          const resolvedSrc = lightboxTrigger.dataset.lightboxSrc || imgEl?.currentSrc || imgEl?.src || "image1.jpg";
+          const resolvedSrc = imgEl?.currentSrc || imgEl?.getAttribute("src") || lightboxTrigger.dataset.lightboxSrc || "image1.jpg";
           openBeforeAfterLightbox(
             resolvedSrc,
             lightboxTrigger.dataset.lightboxTitle || imgEl?.alt || "Before & After Result",
