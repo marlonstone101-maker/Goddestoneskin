@@ -509,10 +509,11 @@
     .crossway-strip {
       display: flex;
       flex-direction: row;
-      gap: 14px;
+      gap: 16px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      padding-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 12px;
       scrollbar-width: thin;
       scrollbar-color: var(--magenta-primary) var(--bg-surface);
     }
@@ -528,14 +529,18 @@
 
     .crossway-strip > * {
       scroll-snap-align: start;
-      flex: 0 0 calc(50% - 7px);
-      min-width: 180px;
+      flex: 0 0 calc(50% - 8px);
+      min-width: 170px;
     }
 
     @media (min-width: 768px) {
+      .crossway-strip {
+        gap: 20px;
+      }
+
       .crossway-strip > * {
-        flex: 0 0 calc(25% - 11px);
-        min-width: 245px;
+        flex: 0 0 calc(25% - 15px);
+        min-width: 250px;
       }
     }
 
@@ -674,7 +679,7 @@
     }
 
     /* ==========================================================================
-       OUR MOST LOVED ESSENTIALS (Image-Only Running Marquee Above Bestsellers)
+       OUR MOST LOVED ESSENTIALS (Editorial Showcase Slider Above Bestsellers)
        ========================================================================== */
     .essentials-marquee-section {
       background: linear-gradient(180deg, var(--bg-obsidian) 0%, #120b16 50%, var(--bg-obsidian) 100%);
@@ -705,8 +710,8 @@
     .essentials-moving-track {
       display: flex;
       width: max-content;
-      gap: 16px;
-      padding: 6px 0;
+      gap: 18px;
+      padding: 6px 18px;
       animation: essentialsGlide 30s linear infinite;
     }
 
@@ -724,9 +729,11 @@
     }
 
     .essential-motion-card {
-      width: 190px;
-      height: 190px;
-      border-radius: 12px;
+      position: relative;
+      width: 210px;
+      aspect-ratio: 4 / 5;
+      height: auto;
+      border-radius: 0;
       overflow: hidden;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -737,8 +744,8 @@
 
     .essential-motion-card:hover {
       border-color: var(--magenta-primary);
-      transform: translateY(-4px);
-      box-shadow: 0 14px 30px rgba(255, 0, 140, 0.28);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(255, 0, 140, 0.24);
     }
 
     .essential-motion-card img {
@@ -750,11 +757,11 @@
     }
 
     .essential-motion-card:hover img {
-      transform: scale(1.06);
+      transform: scale(1.04);
     }
 
     /* ==========================================================================
-       PRODUCT BUNDLES SECTION (Cross-Way Strip)
+       PRODUCT BUNDLES SECTION (Editorial Strip & Cards)
        ========================================================================== */
     .bundles-section {
       background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-obsidian) 100%);
@@ -830,29 +837,24 @@
     }
 
     .bundle-option-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 14px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       transition: var(--transition);
     }
 
-    .bundle-option-card:hover {
-      border-color: var(--magenta-primary);
-      transform: translateY(-3px);
-      box-shadow: 0 12px 26px rgba(255, 0, 140, 0.18);
-    }
-
     .bundle-card-img-wrap {
+      position: relative;
       width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 10px;
+      aspect-ratio: 4 / 5;
+      border-radius: 0;
       overflow: hidden;
-      background: var(--bg-obsidian);
+      background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       margin-bottom: 10px;
     }
@@ -862,6 +864,11 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .bundle-option-card:hover .bundle-card-img-wrap img {
+      transform: scale(1.04);
     }
 
     .bundle-option-tag {
@@ -871,48 +878,56 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .bundle-option-title {
-      font-family: var(--font-display);
-      font-size: 0.98rem;
-      color: #ffffff;
-      margin-bottom: 4px;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--diamond-silver);
+      margin-bottom: 3px;
+      line-height: 1.3;
     }
 
     .bundle-option-price-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .bundle-option-desc {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--diamond-muted);
-      margin-bottom: 8px;
-      line-height: 1.4;
+      margin-bottom: 6px;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .bundle-option-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      font-size: 0.8rem;
+      gap: 3px;
+      font-size: 0.76rem;
       color: var(--diamond-silver);
     }
 
     .bundle-option-list li {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
+      line-height: 1.3;
     }
 
     .bundle-option-list i {
       color: var(--magenta-primary);
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       flex-shrink: 0;
     }
 
@@ -921,11 +936,11 @@
       color: #ffffff;
       background: var(--bg-obsidian);
       border: 1px solid var(--magenta-primary);
-      padding: 9px 12px;
-      border-radius: 6px;
+      padding: 11px 12px;
+      border-radius: 0;
       font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
@@ -942,7 +957,7 @@
     }
 
     /* ==========================================================================
-       CATALOG / BESTSELLERS SECTION (Cross-Way Strip)
+       CATALOG / BESTSELLERS SECTION (Editorial Carousel & Cards Matching Screenshot)
        ========================================================================== */
     .catalog-section {
       padding: 56px 18px 64px;
@@ -986,24 +1001,20 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 10px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
       transition: var(--transition);
-    }
-
-    .editorial-product-card:hover {
-      border-color: rgba(255, 0, 140, 0.55);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
     }
 
     .editorial-img-tile {
       position: relative;
-      aspect-ratio: 1 / 1.05;
-      border-radius: 10px;
+      aspect-ratio: 4 / 5;
+      border-radius: 0;
       overflow: hidden;
-      background: linear-gradient(145deg, #1b1722 0%, #101016 100%);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
       margin-bottom: 10px;
     }
 
@@ -1011,53 +1022,79 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
       transition: transform 0.45s ease;
     }
 
     .editorial-product-card:hover .editorial-img-tile img {
-      transform: scale(1.05);
+      transform: scale(1.04);
+    }
+
+    .editorial-top-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(16, 16, 21, 0.9);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 3px 8px;
+      border-radius: 2px;
+      z-index: 2;
+      line-height: 1.25;
     }
 
     .discount-badge {
       position: absolute;
-      top: 8px;
-      left: 8px;
+      top: 10px;
+      left: 10px;
       background: var(--magenta-primary);
       color: #fff;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
+      letter-spacing: 0.03em;
+      padding: 3px 8px;
+      border-radius: 2px;
       z-index: 2;
+      line-height: 1.25;
     }
 
     .wishlist-heart-btn {
       position: absolute;
-      top: 8px;
-      right: 8px;
-      height: 30px;
-      padding: 0 9px;
-      border-radius: 999px;
-      background: rgba(7, 7, 9, 0.78);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #ffffff;
+      right: 10px;
+      bottom: 10px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 4px;
+      background: transparent;
+      border: none;
+      color: var(--diamond-silver);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 4px;
       cursor: pointer;
       z-index: 2;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
       transition: var(--transition);
     }
 
-    .wishlist-heart-btn:hover,
+    .wishlist-heart-btn span {
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .wishlist-heart-btn:hover {
+      color: var(--magenta-primary);
+      transform: scale(1.08);
+    }
+
     .wishlist-heart-btn.liked {
-      background: var(--magenta-primary);
-      border-color: var(--magenta-primary);
-      color: #ffffff;
+      color: var(--magenta-primary);
       transform: scale(1.06);
     }
 
@@ -1067,11 +1104,11 @@
       background: var(--bg-obsidian);
       color: #ffffff;
       border: 1px solid var(--magenta-primary);
-      padding: 9px 10px;
-      border-radius: 6px;
-      font-size: 0.74rem;
+      padding: 11px 10px;
+      border-radius: 0;
+      font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       cursor: pointer;
       display: flex;
@@ -1091,57 +1128,63 @@
       flex-direction: column;
       align-items: flex-start;
       text-align: left;
-      padding: 0 2px;
+      padding: 0;
+      gap: 3px;
       flex: 1;
     }
 
     .editorial-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 3px;
-      line-height: 1.3;
-    }
-
-    .editorial-price-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-bottom: 3px;
-    }
-
-    .price-current {
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 500;
       color: var(--diamond-silver);
-    }
-
-    .price-original {
-      font-size: 0.78rem;
-      color: var(--diamond-muted);
-      text-decoration: line-through;
+      margin-bottom: 1px;
+      line-height: 1.3;
     }
 
     .editorial-rating {
       display: flex;
       align-items: center;
       gap: 5px;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: var(--diamond-muted);
-      margin-bottom: 4px;
+      margin-bottom: 1px;
     }
 
     .editorial-rating .stars {
       color: var(--magenta-primary);
       letter-spacing: 1px;
-      font-size: 0.7rem;
+      font-size: 0.74rem;
+    }
+
+    .editorial-price-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 1px;
+    }
+
+    .price-current {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--diamond-silver);
+    }
+
+    .price-original {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #ff4d6d;
+      text-decoration: line-through;
     }
 
     .editorial-short-desc {
       font-size: 0.74rem;
       color: var(--diamond-muted);
+      line-height: 1.35;
       display: -webkit-box;
       -webkit-line-clamp: 2;
+      line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -1709,7 +1752,8 @@
     .checkout-form-box input,
     .checkout-form-box select,
     .checkout-form-box textarea,
-    .modal-form input {
+    .modal-form input,
+    .modal-form select {
       width: 100%;
       background: var(--bg-obsidian);
       border: 1px solid var(--border-subtle);
@@ -2077,6 +2121,32 @@
       min-height: 18px;
     }
 
+    .favorite-picker-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      text-align: left;
+    }
+
+    .favorite-picker-box h4 {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .favorite-picked-badge {
+      background: rgba(255, 0, 140, 0.14);
+      border: 1px solid rgba(255, 0, 140, 0.45);
+      color: #ff99cc;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+
     /* ==========================================================================
        FLOATING WHATSAPP ICON (PINK & BLACK THEME) & FOOTER
        ========================================================================== */
@@ -2264,43 +2334,81 @@
         box-shadow: none;
         backdrop-filter: blur(4px);
       }
+      .catalog-section {
+        padding: 40px 14px 48px;
+      }
+      .crossway-strip {
+        gap: 12px;
+      }
+      .crossway-strip > * {
+        flex: 0 0 calc(50% - 6px);
+        min-width: 152px;
+      }
+      .editorial-top-badge,
+      .discount-badge {
+        top: 8px;
+        left: 8px;
+        font-size: 0.64rem;
+        padding: 2px 6px;
+      }
+      .wishlist-heart-btn {
+        right: 8px;
+        bottom: 8px;
+        height: 24px;
+        padding: 0 4px;
+        font-size: 0.85rem;
+      }
+      .wishlist-heart-btn span {
+        font-size: 0.66rem;
+      }
       .bundle-options-section {
         padding: 36px 14px 16px;
       }
       .bundle-option-card {
-        padding: 12px 10px;
-        border-radius: 10px;
-        gap: 10px;
+        padding: 0;
+        border-radius: 0;
+        gap: 8px;
       }
       .bundle-option-title {
-        font-size: 0.88rem;
-        margin-bottom: 4px;
+        font-size: 0.84rem;
+        margin-bottom: 2px;
       }
       .bundle-option-desc {
-        font-size: 0.72rem;
-        margin-bottom: 6px;
+        font-size: 0.7rem;
+        margin-bottom: 4px;
       }
       .bundle-option-list {
-        font-size: 0.74rem;
-        gap: 4px;
+        font-size: 0.7rem;
+        gap: 2px;
       }
       .bundle-option-link {
-        padding: 8px 8px;
+        padding: 9px 8px;
         font-size: 0.68rem;
       }
       .editorial-title {
         font-size: 0.84rem;
       }
+      .editorial-rating {
+        font-size: 0.7rem;
+      }
+      .editorial-rating .stars {
+        font-size: 0.68rem;
+      }
       .price-current {
         font-size: 0.82rem;
       }
+      .price-original {
+        font-size: 0.76rem;
+      }
+      .editorial-short-desc {
+        font-size: 0.68rem;
+      }
       .tile-quick-add {
-        padding: 8px 6px;
+        padding: 9px 6px;
         font-size: 0.68rem;
       }
       .essential-motion-card {
-        width: 155px;
-        height: 155px;
+        width: 152px;
       }
     }
   </style>
@@ -2545,7 +2653,7 @@
     <a href="#bundle-options" id="shopBundlesBannerBtn" class="editorial-cta-pill">Shop Bundles</a>
   </div>
 
-  <!-- Our Most Loved Essentials (Image-Only Running Carousel Above Bestsellers) -->
+  <!-- Our Most Loved Essentials (Editorial Showcase Slider Above Bestsellers) -->
   <section id="essentials" class="essentials-marquee-section">
     <div class="essentials-header">
       <span class="section-tag">CUSTOMER FAVORITES</span>
@@ -2614,6 +2722,7 @@
         <article class="bundle-option-card">
           <div>
             <div class="bundle-card-img-wrap">
+              <span class="editorial-top-badge">New</span>
               <img src="img3.jpg" alt="Starter Glow Bundle" loading="lazy" onerror="this.src='logo.png'" />
             </div>
             <span class="bundle-option-tag">Bundle 01</span>
@@ -2635,6 +2744,7 @@
         <article class="bundle-option-card">
           <div>
             <div class="bundle-card-img-wrap">
+              <span class="editorial-top-badge">New</span>
               <img src="img3.jpg" alt="Radiance Oil Bundle" loading="lazy" onerror="this.src='logo.png'" />
             </div>
             <span class="bundle-option-tag">Bundle 02</span>
@@ -2657,6 +2767,7 @@
         <article class="bundle-option-card">
           <div>
             <div class="bundle-card-img-wrap">
+              <span class="editorial-top-badge">New</span>
               <img src="img3.jpg" alt="Complete Glow Bundle" loading="lazy" onerror="this.src='logo.png'" />
             </div>
             <span class="bundle-option-tag">Bundle 03</span>
@@ -2679,6 +2790,7 @@
         <article class="bundle-option-card">
           <div>
             <div class="bundle-card-img-wrap">
+              <span class="editorial-top-badge">New</span>
               <img src="img3.jpg" alt="Deluxe Large Bundle" loading="lazy" onerror="this.src='logo.png'" />
             </div>
             <span class="bundle-option-tag">Bundle 04</span>
@@ -2701,6 +2813,7 @@
         <article class="bundle-option-card">
           <div>
             <div class="bundle-card-img-wrap">
+              <span class="editorial-top-badge">New</span>
               <img src="img3.jpg" alt="Ultimate XL Bundle" loading="lazy" onerror="this.src='logo.png'" />
             </div>
             <span class="bundle-option-tag">Bundle 05</span>
@@ -2961,8 +3074,26 @@
       <!-- Signed-In Customer View -->
       <div id="customerSignedInView" class="hidden" style="text-align:center; padding: 10px 0;">
         <p style="font-size:0.95rem; color:#fff; margin-bottom:6px;">Welcome back, <strong id="signedInCustName">Goddess</strong>!</p>
-        <p id="signedInCustEmail" style="font-size:0.82rem; color:var(--diamond-muted); margin-bottom:16px;"></p>
-        <button id="customerSignOutBtn" class="btn-outline-diamond full-width">Sign Out</button>
+        <p id="signedInCustEmail" style="font-size:0.82rem; color:var(--diamond-muted); margin-bottom:12px;"></p>
+
+        <div id="favoritePickerSection" class="favorite-picker-box">
+          <h4><i class="fa-solid fa-heart" style="color:var(--magenta-primary);"></i> Pick a Favorite Product</h4>
+          <p style="font-size:0.78rem; color:var(--diamond-muted); margin-bottom:10px;">
+            Choose a product from the website that you like to save to your favorites.
+          </p>
+          <div id="currentFavoriteDisplay" class="favorite-picked-badge hidden"></div>
+          <form id="favoriteProductForm" class="modal-form" style="margin-bottom:0;">
+            <label for="favoriteProductSelect">Select Product on Website</label>
+            <select id="favoriteProductSelect">
+              <option value="">-- Choose a product --</option>
+            </select>
+            <button type="submit" id="saveFavoriteProductBtn" class="btn-magenta full-width">
+              <i class="fa-solid fa-heart"></i> Save Favorite Product
+            </button>
+          </form>
+        </div>
+
+        <button id="customerSignOutBtn" class="btn-outline-diamond full-width" style="margin-top:14px;">Sign Out</button>
       </div>
 
       <!-- Sign In / Register Tabs -->
@@ -3162,6 +3293,8 @@
     let isRegisterMode = false;
     let shippingQty = 1;
     let shippingQtyManual = false;
+    let pendingFavoriteProductId = null;
+    let openFavoritePickerAfterAuth = false;
 
     function escapeHTML(str) {
       return String(str)
@@ -3205,6 +3338,11 @@
       return Math.round(Number(product.price) * (1 - discount / 100) * 100) / 100;
     }
 
+    function getStarRatingMarkup(ratingValue) {
+      const numeric = Math.max(0, Math.min(5, Math.round(Number(ratingValue) || 5)));
+      return `${"★".repeat(numeric)}${"☆".repeat(5 - numeric)}`;
+    }
+
     function saveCart() {
       localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
     }
@@ -3218,6 +3356,44 @@
       toastTimeout = setTimeout(() => {
         toast.classList.remove("show");
       }, 2400);
+    }
+
+    function openCustomerModalForSignUp(productId = null) {
+      pendingFavoriteProductId = productId;
+      openFavoritePickerAfterAuth = true;
+      setCustomerAuthMode(true);
+      document.getElementById("customerAuthStatus").textContent =
+        "Sign up to access and save your favorite products on Godesstone Skincare.";
+      document.getElementById("customerModal").classList.remove("hidden");
+    }
+
+    function populateFavoriteProductPicker(selectedId = "") {
+      const selectEl = document.getElementById("favoriteProductSelect");
+      const displayEl = document.getElementById("currentFavoriteDisplay");
+      if (!selectEl) return;
+
+      const optionsHtml = products
+        .map((p) => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)} (${formatUSD(getEffectivePrice(p))})</option>`)
+        .join("");
+
+      selectEl.innerHTML = `<option value="">-- Choose a product --</option>${optionsHtml}`;
+
+      const activeId = selectedId || pendingFavoriteProductId || wishlist[0] || "";
+      if (activeId && products.some((p) => p.id === activeId)) {
+        selectEl.value = activeId;
+      }
+
+      const savedFavId = wishlist[0];
+      const savedFavProduct = savedFavId ? products.find((p) => p.id === savedFavId) : null;
+      if (displayEl) {
+        if (savedFavProduct) {
+          displayEl.textContent = `Current Favorite Product: ${savedFavProduct.name} (${formatUSD(getEffectivePrice(savedFavProduct))})`;
+          displayEl.classList.remove("hidden");
+        } else {
+          displayEl.textContent = "";
+          displayEl.classList.add("hidden");
+        }
+      }
     }
 
     /* Instant Jump to Bundles (No Smooth Scroll) */
@@ -3301,12 +3477,14 @@
           renderProducts();
           renderEssentialsCarousel();
           renderAdminProductList();
+          populateFavoriteProductPicker();
         },
         (err) => {
           console.warn("Firestore products listener fallback:", err.message);
           renderProducts();
           renderEssentialsCarousel();
           renderAdminProductList();
+          populateFavoriteProductPicker();
         }
       );
 
@@ -3360,6 +3538,7 @@
             <article class="bundle-option-card">
               <div>
                 <div class="bundle-card-img-wrap">
+                  <span class="editorial-top-badge">New</span>
                   <img src="${escapeHTML(safeImg)}" alt="${escapeHTML(bundle.name)}" loading="lazy" onerror="this.src='logo.png'" />
                 </div>
                 <span class="bundle-option-tag">${escapeHTML(bundle.tag || "BUNDLE SET")}</span>
@@ -3372,7 +3551,7 @@
                   ${itemsArr.map((item) => `<li><i class="fa-solid fa-sparkles"></i> ${escapeHTML(item)}</li>`).join("")}
                 </ul>
               </div>
-              <a href="#cartDrawer" class="bundle-option-link" data-bundle-id="${escapeHTML(bundle.id)}">Add to Bag</a>
+              <a href="#cartDrawer" class="bundle-option-link" data-bundle-id="${escapeHTML(bundle.id)}">ADD TO BAG</a>
             </article>
           `;
         })
@@ -3410,6 +3589,11 @@
     }
 
     async function toggleWishlist(productId) {
+      if (!auth.currentUser) {
+        openCustomerModalForSignUp(productId);
+        return;
+      }
+
       const product = products.find((p) => p.id === productId);
       if (!product) return;
 
@@ -3420,12 +3604,26 @@
       if (isAlreadyLiked) {
         wishlist = wishlist.filter((id) => id !== productId);
       } else {
-        wishlist.push(productId);
+        wishlist = [productId, ...wishlist.filter((id) => id !== productId)];
       }
 
       localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify(wishlist));
       product.likes = updatedLikes;
       renderProducts();
+      populateFavoriteProductPicker(productId);
+
+      try {
+        await setDoc(
+          doc(db, "customers", auth.currentUser.uid),
+          {
+            favoriteProductId: wishlist[0] || "",
+            wishlist
+          },
+          { merge: true }
+        );
+      } catch (err) {
+        console.warn("Could not save customer favorite:", err.message);
+      }
 
       if (product.isFirestore) {
         try {
@@ -3434,6 +3632,59 @@
           console.warn("Could not update Firestore likes:", err.message);
         }
       }
+    }
+
+    async function handleFavoriteProductSubmit(e) {
+      e.preventDefault();
+      if (!auth.currentUser) {
+        openCustomerModalForSignUp();
+        return;
+      }
+
+      const selectedId = document.getElementById("favoriteProductSelect").value;
+      const product = products.find((p) => p.id === selectedId);
+      if (!product) {
+        alert("Please pick a product from the list first.");
+        return;
+      }
+
+      const wasLiked = wishlist.includes(selectedId);
+      if (!wasLiked) {
+        wishlist = [selectedId, ...wishlist.filter((id) => id !== selectedId)];
+        const currentLikes = typeof product.likes === "number" ? product.likes : 25;
+        product.likes = currentLikes + 1;
+        if (product.isFirestore) {
+          try {
+            await updateDoc(doc(db, "products", selectedId), { likes: product.likes });
+          } catch (err) {
+            console.warn("Could not update product likes:", err.message);
+          }
+        }
+      } else {
+        wishlist = [selectedId, ...wishlist.filter((id) => id !== selectedId)];
+      }
+
+      localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify(wishlist));
+      renderProducts();
+      populateFavoriteProductPicker(selectedId);
+
+      try {
+        await setDoc(
+          doc(db, "customers", auth.currentUser.uid),
+          {
+            favoriteProductId: selectedId,
+            wishlist
+          },
+          { merge: true }
+        );
+      } catch (err) {
+        console.warn("Could not save favorite product:", err.message);
+      }
+
+      pendingFavoriteProductId = null;
+      openFavoritePickerAfterAuth = false;
+      document.getElementById("customerModal").classList.add("hidden");
+      showToast(`Saved "${product.name}" as your favorite product!`);
     }
 
     function renderProducts() {
@@ -3462,27 +3713,30 @@
           const rating = product.rating || "4.9";
           const reviews = product.reviews || 128;
           const safeImg = sanitizeURL(product.image, "logo.png");
+          const topBadge = hasDiscount
+            ? `<span class="discount-badge">-${escapeHTML(product.discount)}% OFF</span>`
+            : `<span class="editorial-top-badge">New</span>`;
 
           return `
             <article class="editorial-product-card">
               <div>
                 <div class="editorial-img-tile">
-                  ${hasDiscount ? `<span class="discount-badge">-${escapeHTML(product.discount)}% OFF</span>` : ""}
+                  ${topBadge}
+                  <img src="${escapeHTML(safeImg)}" alt="${escapeHTML(product.name)}" loading="lazy" onerror="this.src='logo.png'" />
                   <button class="wishlist-heart-btn ${isLiked ? "liked" : ""}" data-like-id="${escapeHTML(product.id)}" aria-label="Like Product">
                     <i class="${isLiked ? "fa-solid" : "fa-regular"} fa-heart"></i>
                     <span>${count}</span>
                   </button>
-                  <img src="${escapeHTML(safeImg)}" alt="${escapeHTML(product.name)}" loading="lazy" onerror="this.src='logo.png'" />
                 </div>
                 <div class="editorial-meta">
                   <h3 class="editorial-title">${escapeHTML(product.name)}</h3>
+                  <div class="editorial-rating">
+                    <span class="stars">${getStarRatingMarkup(rating)}</span>
+                    <span>${escapeHTML(rating)} (${escapeHTML(reviews)})</span>
+                  </div>
                   <div class="editorial-price-row">
                     <span class="price-current">${formatUSD(finalPrice)}</span>
                     ${hasDiscount ? `<span class="price-original">${formatUSD(product.price)}</span>` : ""}
-                  </div>
-                  <div class="editorial-rating">
-                    <span class="stars">★★★★★</span>
-                    <span>${escapeHTML(rating)} (${escapeHTML(reviews)})</span>
                   </div>
                   <p class="editorial-short-desc">${escapeHTML(product.description)}</p>
                 </div>
@@ -3971,6 +4225,7 @@
           renderProducts();
           renderEssentialsCarousel();
           renderAdminProductList();
+          populateFavoriteProductPicker();
         }
 
         e.target.reset();
@@ -4082,6 +4337,8 @@
             name,
             email,
             phone,
+            favoriteProductId: pendingFavoriteProductId || "",
+            wishlist: pendingFavoriteProductId ? [pendingFavoriteProductId] : [],
             createdAt: serverTimestamp()
           });
         } else {
@@ -4090,8 +4347,11 @@
 
         statusEl.textContent = "";
         e.target.reset();
-        document.getElementById("customerModal").classList.add("hidden");
-        showToast("Signed in to Godesstone VIP!");
+        populateFavoriteProductPicker(pendingFavoriteProductId || "");
+        if (!openFavoritePickerAfterAuth) {
+          document.getElementById("customerModal").classList.add("hidden");
+        }
+        showToast("Signed in to Godesstone VIP! Pick a favorite product below.");
       } catch (err) {
         statusEl.textContent = err.message.replace("Firebase: ", "");
       } finally {
@@ -4125,6 +4385,11 @@
             document.getElementById("signedInCustName").textContent = data.name || firstName;
             document.getElementById("custName").value = data.name || "";
             document.getElementById("custPhone").value = data.phone || "";
+            if (Array.isArray(data.wishlist) && data.wishlist.length > 0) {
+              wishlist = data.wishlist;
+              localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify(wishlist));
+              renderProducts();
+            }
           } else {
             const fallbackName = user.email.split("@")[0];
             accountLabel.textContent = fallbackName;
@@ -4133,6 +4398,8 @@
         } catch (err) {
           accountLabel.textContent = user.email.split("@")[0];
         }
+
+        populateFavoriteProductPicker(pendingFavoriteProductId || "");
       });
     }
 
@@ -4236,6 +4503,7 @@
       renderBundleOptionsGrid();
       renderProducts();
       renderEssentialsCarousel();
+      populateFavoriteProductPicker();
       updateCartUI();
       renderAdminProductList();
       renderAdminBundleList();
@@ -4408,18 +4676,24 @@
       document.getElementById("adminBundleForm").addEventListener("submit", handleAdminAddBundle);
 
       document.getElementById("loginModalBtn").addEventListener("click", () => {
+        openFavoritePickerAfterAuth = false;
+        populateFavoriteProductPicker();
         document.getElementById("customerModal").classList.remove("hidden");
       });
 
       document.getElementById("closeCustomerModal").addEventListener("click", () => {
+        openFavoritePickerAfterAuth = false;
         document.getElementById("customerModal").classList.add("hidden");
       });
 
       document.getElementById("tabSignInBtn").addEventListener("click", () => setCustomerAuthMode(false));
       document.getElementById("tabRegisterBtn").addEventListener("click", () => setCustomerAuthMode(true));
       document.getElementById("customerLoginForm").addEventListener("submit", handleCustomerAuthSubmit);
+      document.getElementById("favoriteProductForm").addEventListener("submit", handleFavoriteProductSubmit);
 
       document.getElementById("customerSignOutBtn").addEventListener("click", async () => {
+        pendingFavoriteProductId = null;
+        openFavoritePickerAfterAuth = false;
         await signOut(auth);
         document.getElementById("customerModal").classList.add("hidden");
         showToast("Signed out");
